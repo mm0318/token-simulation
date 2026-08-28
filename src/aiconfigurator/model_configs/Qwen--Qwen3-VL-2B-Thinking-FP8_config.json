@@ -1,0 +1,54 @@
+{
+  "architectures": [
+    "Qwen3VLForConditionalGeneration"
+  ],
+  "model_type": "qwen3_vl",
+  "image_token_id": 151655,
+  "video_token_id": 151656,
+  "vision_start_token_id": 151652,
+  "vision_end_token_id": 151653,
+  "tie_word_embeddings": true,
+  "torch_dtype": "bfloat16",
+  "text_config": {
+    "vocab_size": 151936,
+    "hidden_size": 2048,
+    "num_hidden_layers": 28,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 8,
+    "intermediate_size": 6144,
+    "head_dim": 128,
+    "max_position_embeddings": 262144,
+    "rope_theta": 5000000.0,
+    "rms_norm_eps": 1e-06,
+    "hidden_act": "silu",
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "use_cache": true,
+    "rope_scaling": {
+      "mrope_section": [24, 20, 20],
+      "rope_type": "default"
+    },
+    "torch_dtype": "bfloat16"
+  },
+  "vision_config": {
+    "depth": 24,
+    "hidden_size": 1152,
+    "num_heads": 16,
+    "intermediate_size": 4304,
+    "patch_size": 16,
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2,
+    "in_channels": 3,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 2048,
+    "deepstack_visual_indexes": [5, 11, 17],
+    "initializer_range": 0.02,
+    "hidden_act": "gelu_pytorch_tanh"
+  },
+  "quantization_config": {
+    "quant_method": "fp8",
+    "fmt": "e4m3",
+    "activation_scheme": "dynamic",
+    "weight_block_size": [128, 128]
+  }
+}

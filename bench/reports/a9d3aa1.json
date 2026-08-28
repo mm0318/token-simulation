@@ -1,0 +1,126 @@
+{
+  "commit": "a9d3aa1",
+  "tag": "baseline",
+  "timestamp_unix": 1776758035,
+  "overall": {
+    "geomean_ratio": 0.6851828805726076,
+    "total_cases": 151
+  },
+  "worst_10": [
+    {
+      "dim": "D2",
+      "id": "gb200.all_reduce.12gpu.17gib.ring",
+      "measured": 196.72,
+      "simulated": 1440.0000000000002,
+      "ratio": 7.320048800325337
+    },
+    {
+      "dim": "D3",
+      "id": "llama2-70b.h200.tp1.fp8.isl2048_osl128.b64",
+      "measured": 341.0,
+      "simulated": 2476.764,
+      "ratio": 7.2632375366568915
+    },
+    {
+      "dim": "D2",
+      "id": "gb200.all_reduce.12gpu.17gib.tree",
+      "measured": 234.43,
+      "simulated": 1440.0000000000002,
+      "ratio": 6.142558546261145
+    },
+    {
+      "dim": "D3",
+      "id": "llama4-maverick.b200.tp8.fp8.c1024",
+      "measured": 1233.75,
+      "simulated": 6285.31,
+      "ratio": 5.094476190476191
+    },
+    {
+      "dim": "D3",
+      "id": "llama4-maverick.h200.tp8.fp8.c1024",
+      "measured": 836.75,
+      "simulated": 3824.458,
+      "ratio": 4.570610098595758
+    },
+    {
+      "dim": "D2",
+      "id": "gb200.all_reduce.24gpu.17gib.ring",
+      "measured": 393.66,
+      "simulated": 1440.0,
+      "ratio": 3.657978966620942
+    },
+    {
+      "dim": "D2",
+      "id": "gb200.all_reduce.24gpu.17gib.tree",
+      "measured": 485.68,
+      "simulated": 1440.0,
+      "ratio": 2.964915170482622
+    },
+    {
+      "dim": "D3",
+      "id": "llama2-70b.h200.tp1.fp8.isl128_osl128.b960",
+      "measured": 3803.0,
+      "simulated": 9763.141,
+      "ratio": 2.56722087825401
+    },
+    {
+      "dim": "D3",
+      "id": "dsv3.b200.tp8ep8.nvfp4.isl8192_osl1024.c128",
+      "measured": 21.97,
+      "simulated": 54.26,
+      "ratio": 2.469731451979973
+    },
+    {
+      "dim": "D2",
+      "id": "a100_sxm.all_reduce.8gpu.128mib",
+      "measured": 204.42,
+      "simulated": 480.0,
+      "ratio": 2.348106838861168
+    }
+  ],
+  "D1": {
+    "cases": 59,
+    "mape": 0.1966,
+    "geomean_ratio": 0.7929,
+    "p50_ratio": 0.8481,
+    "p90_ratio": 0.9013,
+    "pass_strict": 0.4746,
+    "pass_loose": 0.8644
+  },
+  "D2": {
+    "cases": 33,
+    "mape": 0.7248,
+    "geomean_ratio": 1.3065,
+    "p50_ratio": 1.0495,
+    "p90_ratio": 2.8416,
+    "pass_strict": 0.5758,
+    "pass_loose": 0.6061
+  },
+  "D3": {
+    "cases": 52,
+    "mape": 0.8427,
+    "geomean_ratio": 0.4475,
+    "p50_ratio": 0.8066,
+    "p90_ratio": 2.2339,
+    "pass_strict": 0.0577,
+    "pass_loose": 0.3846
+  },
+  "D4": {
+    "cases": 5,
+    "mape": 0.8896,
+    "geomean_ratio": 0.0992,
+    "p50_ratio": 0.0767,
+    "p90_ratio": 0.178,
+    "pass_strict": 0.0,
+    "pass_loose": 0.0
+  },
+  "D5": {
+    "cases": 2,
+    "mape": 0.7717,
+    "geomean_ratio": 1.7716,
+    "p50_ratio": 1.7717,
+    "p90_ratio": 1.7874,
+    "pass_strict": 0.0,
+    "pass_loose": 0.0
+  }
+}

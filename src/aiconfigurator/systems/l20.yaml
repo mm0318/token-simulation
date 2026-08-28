@@ -1,0 +1,33 @@
+# NVIDIA L20 (AD102, Ada Lovelace, PCIe, 48 GB GDDR6)
+# L40S 同 die (AD102), 计算能力略低
+# 无实测 kernel 数据；HYBRID 模式自动 fallback 到 empirical (SOL/0.4)
+
+data_dir: data/l20
+gpu:
+  mem_bw: 864000000000 # 864 GB/s GDDR6
+  mem_bw_empirical_scaling_factor: 0.8
+  mem_empirical_constant_latency: 0.000003 # 3us
+  mem_capacity: 51539607552 # 48 GiB
+  float16_tc_flops: 239000000000000 # 239 TFLOPS BF16/FP16 dense
+  int8_tc_flops: 478000000000000 # 478 TOPS INT8
+  fp8_tc_flops: 478000000000000 # 478 TFLOPS FP8 dense
+  power: 275  # Watt TDP
+  sm_version: 89  # Ada Lovelace
+
+node:
+  # 推理服务器常见 8 卡 (PCIe switch crossbar, nvswitch 语义).
+  num_gpus_per_node: 8
+  inter_node_bw: 50000000000  # Byte/s per GPU, single direction, IB (跨服务器)
+  intra_node_bw: 25000000000  # Byte/s per GPU, single direction, PCIe Gen4 P2P (实测 H2D 25 GB/s)
+  interconnect_topology: pcie  # PCIe switch crossbar (same crossbar physics as nvswitch; distinct empirical efficiency for NCCL — see _NCCL_EMPIRICAL_EFF)
+  pcie_bw: 32000000000  # Byte/s, single direction, PCIe Gen4 H2D
+  p2p_latency: 0.00002  # 20us PCIe P2P (EST)
+
+misc:
+  nccl_mem:
+    1: 0
+    2: 358612992 # 342MB
+    4: 411041792 # 392MB
+    8: 411041792 # 392MB
+  other_mem: 3758096384 # 3.5GB
+  nccl_version: '2.27.3'

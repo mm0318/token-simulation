@@ -1,0 +1,36 @@
+{
+  "report_period": "2026-04-16 ~ 2026-04-22",
+  "description": "百炼平台模型卡时分布权重（来源：model_card_time.md TOP50），用于 API2 归一化加权。card_hours = GPU卡*时。key 与 results/ 下 MD 文件名中的 short_name 一致。",
+  "decode_prefill_ratio": {
+    "decode": 0.7,
+    "prefill": 0.3
+  },
+  "models": {
+    "llm": {
+      "DeepSeek-V3":           492584,
+      "GLM5":                  445704,
+      "MiniMax-M2.5":           73712,
+      "Qwen3-235B-A22B-FP8":  1299999,
+      "Qwen3-32B":             130161,
+      "Qwen3.5-397B-A17B":     223251
+    },
+    "vl": {
+      "Qwen2.5-VL-72B-Instruct": 860188,
+      "Qwen2.5-VL-7B-Instruct":  343557
+    },
+    "wan": {
+      "Wan2.2-I2V-A14B": 2657558
+    }
+  },
+  "mapping_notes": {
+    "DeepSeek-V3":          "DeepSeek-V3.2-NVFP4-TensorRT(253320) + DeepSeek-V3.2-FP8(129132) + DeepSeek-V3-0324(110132)",
+    "GLM5":                 "GLM-5-FP8(241670) + GLM-5-NVFP4_with_MTP(204034)",
+    "MiniMax-M2.5":         "MiniMax-M2.5(~73712) — 来自报告 §4.5",
+    "Qwen3-235B-A22B-FP8":  "qwen3-235b-a22b(1299999)",
+    "Qwen3-32B":            "qwen3-32b(130161)",
+    "Qwen3.5-397B-A17B":    "qwen3.5-400b-from-app(223251) — 最接近匹配",
+    "Qwen2.5-VL-72B-Instruct": "qwen-vl-max(860188) — 底层架构为 Qwen2.5-VL-72B",
+    "Qwen2.5-VL-7B-Instruct":  "qwen3-vl-flash(343557) — 小型 VL 模型",
+    "Wan2.2-I2V-A14B":      "Wan_VideoGeneration(2657558)"
+  }
+}

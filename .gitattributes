@@ -1,0 +1,2 @@
+results/batch_sol_results_cache.json filter=lfs diff=lfs merge=lfs -text
+results/batch_sol_results.xlsx filter=lfs diff=lfs merge=lfs -text

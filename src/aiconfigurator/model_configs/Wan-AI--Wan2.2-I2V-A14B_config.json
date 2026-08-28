@@ -1,0 +1,47 @@
+{
+  "_class_name": "WanTransformer3DModel",
+  "_diffusers_version": "0.31.0",
+  "architectures": [
+    "WanTransformer3DModel"
+  ],
+  "model_type": "wan_transformer_3d",
+  "patch_size": [1, 2, 2],
+  "num_attention_heads": 40,
+  "attention_head_dim": 128,
+  "num_layers": 40,
+  "ffn_dim": 13824,
+  "in_channels": 36,
+  "out_channels": 16,
+  "text_dim": 4096,
+  "image_dim": 1280,
+  "added_kv_proj_dim": 5120,
+  "freq_dim": 256,
+  "rope_max_seq_len": 1024,
+  "pos_embed_seq_len": null,
+  "qk_norm": "rms_norm_across_heads",
+  "cross_attn_norm": true,
+  "eps": 1e-6,
+  "torch_dtype": "bfloat16",
+  "_wan_moe": {
+    "num_experts": 2,
+    "experts": ["high_noise_model", "low_noise_model"],
+    "activation": "snr_boundary",
+    "boundary": 0.9,
+    "active_params_b": 14,
+    "total_params_b": 27
+  },
+  "_wan_diffusion": {
+    "sample_steps": 40,
+    "sample_shift": 5.0,
+    "sample_guide_scale": [3.5, 3.5],
+    "num_train_timesteps": 1000,
+    "frame_num": 81,
+    "sample_fps": 16,
+    "vae_stride": [4, 8, 8]
+  },
+  "_wan_text_encoder": {
+    "name": "umt5_xxl",
+    "text_len": 512,
+    "dtype": "bfloat16"
+  }
+}

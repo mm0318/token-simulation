@@ -1,0 +1,32 @@
+# NVIDIA H800 SXM 80GB (GH100 die, Hopper, 中国出口版)
+# H100 同 die，NVLink 带宽限制至 400 GB/s bidi (H100 SXM 为 900 GB/s)
+# 无实测 kernel 数据；HYBRID 模式自动 fallback 到 empirical (SOL/0.4)
+
+data_dir: data/h800_sxm
+gpu:
+  mem_bw: 3350000000000 # 3350 GB/s HBM3 (同 H100 SXM)
+  mem_bw_empirical_scaling_factor: 0.8
+  mem_empirical_constant_latency: 0.000003 # 3us
+  mem_capacity: 85899345920 # 80 GiB
+  float16_tc_flops: 989000000000000 # 989 TFLOPS BF16/FP16 (同 H100 SXM)
+  int8_tc_flops: 1979000000000000 # 1979 TOPS INT8
+  fp8_tc_flops: 1979000000000000 # 1979 TFLOPS FP8
+  power: 700  # Watt TDP
+  sm_version: 90
+
+node:
+  num_gpus_per_node: 8
+  inter_node_bw: 50000000000  # Byte/s per GPU, single direction, IB NDR
+  intra_node_bw: 200000000000  # Byte/s per GPU, single direction, NVLink 400 GB/s bidi / 2
+  interconnect_topology: nvswitch  # NVSwitch crossbar (限制带宽)
+  pcie_bw: 64000000000  # Byte/s, single direction, PCIe Gen5
+  p2p_latency: 0.00001  # 10us
+
+misc:
+  nccl_mem:
+    1: 0
+    2: 358612992 # 342MB
+    4: 411041792 # 392MB
+    8: 411041792 # 392MB
+  other_mem: 3758096384 # 3.5GB
+  nccl_version: '2.27.3'

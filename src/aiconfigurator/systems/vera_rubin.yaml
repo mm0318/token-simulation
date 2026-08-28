@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Vera Rubin NVL72 (projected specs based on NVIDIA roadmap)
+# Reference: GTC 2026 disclosures, Vera Rubin architecture whitepaper
+
+data_dir: data/vera_rubin # 无实测数据；HYBRID fallback 到 empirical (SOL/0.4)
+gpu:
+  mem_bw: 22000000000000 # 22TB/s HBM4e
+  mem_bw_empirical_scaling_factor: 0.8
+  mem_empirical_constant_latency: 0.000003 # 3us
+  mem_capacity: 309237645312 # 288GB (same as GB300)
+  float16_tc_flops: 8750000000000000 # 8.75 PFLOPS (estimated)
+  int8_tc_flops: 550000000000000 # 550TFLOPS (estimated)
+  fp8_tc_flops: 17500000000000000 # 17.5 PFLOPS
+  fp4_tc_flops: 50000000000000000 # 50 PFLOPS
+  power: 1600  # Watt (estimated)
+  sm_version: 110  # Vera Rubin architecture (estimated)
+
+node:
+  num_gpus_per_node: 4  # 4 GPUs per physical node
+  num_gpus_per_rack: 64  # 72 GPUs per rack
+  inter_rack_bw: 200000000000  # Byte/s per GPU, single direction - next-gen InfiniBand
+  inter_node_bw: 1800000000000  # Byte/s per GPU, single direction - NVLink 6.0 via NVSwitch
+  intra_node_bw: 1800000000000  # Byte/s per GPU, single direction - NVLink 6.0
+  interconnect_topology: nvswitch  # NVSwitch crossbar (full bisection bandwidth)
+  pcie_bw: 128000000000  # Byte/s, single direction, pcie 6.0
+  p2p_latency: 0.000008  # 8us (estimated improvement over GB300)
+  inter_rack_latency: 0.000004  # 4us typical for next-gen InfiniBand
+
+misc:
+  nccl_mem:
+    1: 0
+    2: 358612992 # 342MB (same as GB300, conservative)
+    4: 411041792 # 392MB
+    8: 411041792 # 392MB
+  other_mem: 3758096384 # 3.5GB
+  nccl_version: '2.28'

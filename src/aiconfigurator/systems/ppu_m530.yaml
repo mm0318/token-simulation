@@ -1,0 +1,50 @@
+# PPU-M530 (真武芯片, PCIe服务器, 64卡全带宽互联)
+# 规格来源: 阿里PPU芯片规格表
+# 
+# Memory: HBM3, 64GB, 2400 GB/s
+# Communication: Chip-link 400 GB/s bidi (减半), PCIe 5.0 x16 128 GB/s
+# Performance: 
+#   - Vector FP32: 7.7 TFLOPS
+#   - Tensor TF32: 123 TFLOPS
+#   - Tensor BF16/FP16: 246 TFLOPS
+#   - Tensor INT8: 491 TOPS
+#   - Tensor FP8: 491 TFLOPS
+#   - Tensor FP4: 982 TFLOPS
+# Power: 450W
+# ICN Switch: 64个PPU全带宽互联, 112G Serdes, 64端口, 100 GB/s/port
+# 支持双层Scale-up: 1024个PPU
+# 服务器形态: PCIe (标准PCIe插卡)
+
+data_dir: data/ppu_m530
+gpu:
+  mem_bw: 2400000000000 # 2400 GB/s
+  mem_bw_empirical_scaling_factor: 0.8
+  mem_empirical_constant_latency: 0.000003 # 3us
+  mem_capacity: 68719476736 # 64 GiB (64 * 1024^3)
+  float16_tc_flops: 246000000000000 # 246 TFLOPS BF16/FP16
+  int8_tc_flops: 491000000000000 # 491 TOPS INT8
+  fp8_tc_flops: 491000000000000 # 491 TFLOPS FP8
+  fp4_tc_flops: 982000000000000 # 982 TFLOPS FP4
+  power: 450  # Watt TDP
+  sm_version: 0  # 非 NVIDIA 架构
+
+node:
+  num_gpus_per_node: 64  # ICN64服务器, 64卡全互联
+  num_gpus_per_rack: 64  # 单机架64卡
+  inter_rack_bw: 100000000000  # Byte/s per GPU, 双层Scale-up跨机架
+  inter_node_bw: 400000000000  # Byte/s per GPU, Chip-link 400 GB/s bidi / 2 = 200 GB/s per direction * 2 (双向, 减半)
+  intra_node_bw: 400000000000  # Byte/s per GPU, Chip-link within node (减半)
+  interconnect_topology: icn_switch  # ICN Switch全带宽互联
+  pcie_bw: 128000000000  # Byte/s, single direction, PCIe 5.0 x16
+  p2p_latency: 0.000008  # 8us Chip-link延迟略高
+  inter_rack_latency: 0.00001  # 10us 跨机架双层交换
+
+misc:
+  nccl_mem:
+    1: 0
+    2: 358612992 # 342MB
+    4: 411041792 # 392MB
+    8: 411041792 # 392MB
+    64: 411041792 # 392MB
+  other_mem: 3758096384 # 3.5GB
+  nccl_version: '2.27.3'

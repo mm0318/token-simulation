@@ -1,0 +1,33 @@
+# NVIDIA H20-SXM5-96GB (GH100 die, Hopper, HBM3e 96 GB, 出口限制版变种)
+# H20 变种，96 GB HBM3e，带宽 4022 GB/s
+# 计算能力同 H20 (出口管制限制): FP16=148 TF, FP8=296 TF
+# 无实测 kernel 数据；HYBRID 模式自动 fallback 到 empirical (SOL/0.4)
+
+data_dir: data/h20_96gb
+gpu:
+  mem_bw: 4100000000000 # 4.1 TB/s HBM3e
+  mem_bw_empirical_scaling_factor: 0.8
+  mem_empirical_constant_latency: 0.000003 # 3us
+  mem_capacity: 103079215104 # 96 GiB
+  float16_tc_flops: 148000000000000 # 148 TFLOPS BF16/FP16 (H20 出口限制)
+  int8_tc_flops: 296000000000000 # 296 TOPS INT8
+  fp8_tc_flops: 296000000000000 # 296 TFLOPS FP8
+  power: 500  # Watt TDP
+  sm_version: 90
+
+node:
+  num_gpus_per_node: 8
+  inter_node_bw: 50000000000  # Byte/s per GPU, single direction, IB NDR
+  intra_node_bw: 450000000000  # Byte/s per GPU, single direction, NVLink 900 GB/s bidi / 2
+  interconnect_topology: nvswitch  # NVSwitch crossbar
+  pcie_bw: 64000000000  # Byte/s, single direction, PCIe Gen5
+  p2p_latency: 0.00001  # 10us
+
+misc:
+  nccl_mem:
+    1: 0
+    2: 358612992 # 342MB
+    4: 411041792 # 392MB
+    8: 411041792 # 392MB
+  other_mem: 3758096384 # 3.5GB
+  nccl_version: '2.27.3'

@@ -1,0 +1,16 @@
+{
+  "producer": {
+    "name": "qwen",
+    "version": "fine-grained-fp8"
+  },
+  "quantization": {
+    "quant_algo": "FP8",
+    "exclude_modules": [
+      "lm_head",
+      "visual",
+      "visual.*",
+      "vision_tower",
+      "vision_tower.*"
+    ]
+  }
+}

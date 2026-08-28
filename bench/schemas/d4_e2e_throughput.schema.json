@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aiconfigurator/bench/d4_e2e_throughput.schema.json",
+  "title": "SLA-constrained throughput case (dimension D4 — GOLDEN KPI)",
+  "description": "Max per-GPU token/s achieved while satisfying an SLA (prefill: TTFT<=X, decode: TPOT<=X). The simulator must sweep batch_size / concurrency to find the same frontier and compare against measured_max_tps_per_gpu. per_gpu_convention is REQUIRED to prevent per-GPU vs aggregate confusion.",
+  "type": "object",
+  "required": ["id", "phase", "model_hf_id", "system", "num_gpus", "parallelism", "dtype", "workload", "sla", "measured", "per_gpu_convention", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "id":          {"type": "string", "pattern": "^[a-z0-9._-]+$"},
+    "phase":       {"type": "string", "enum": ["prefill", "decode"]},
+    "model_hf_id": {"type": "string"},
+    "system":      {"type": "string"},
+    "num_gpus":    {"type": "integer", "minimum": 1},
+    "backend":     {"type": "string"},
+    "backend_version": {"type": "string"},
+    "parallelism": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tp":   {"type": "integer", "minimum": 1},
+        "pp":   {"type": "integer", "minimum": 1},
+        "dp":   {"type": "integer", "minimum": 1},
+        "ep":   {"type": "integer", "minimum": 1},
+        "moe_tp":{"type": "integer", "minimum": 1},
+        "dp_attn":{"type": "boolean"}
+      }
+    },
+    "dtype":       {"type": "string", "enum": ["float16", "bfloat16", "fp8", "fp8_block", "nvfp4", "mxfp4"]},
+    "workload": {
+      "type": "object",
+      "required": ["isl", "osl"],
+      "properties": {
+        "isl":     {"type": "integer", "minimum": 1},
+        "osl":     {"type": "integer", "minimum": 1},
+        "prefix":  {"type": "integer", "minimum": 0}
+      }
+    },
+    "sla": {
+      "type": "object",
+      "description": "At least one of ttft_ms_max / tpot_ms_max must be set, matching the phase.",
+      "additionalProperties": false,
+      "properties": {
+        "ttft_ms_max":        {"type": "number", "exclusiveMinimum": 0},
+        "tpot_ms_max":        {"type": "number", "exclusiveMinimum": 0},
+        "request_latency_max":{"type": "number", "exclusiveMinimum": 0}
+      },
+      "minProperties": 1
+    },
+    "measured": {
+      "type": "object",
+      "required": ["max_tps_per_gpu"],
+      "properties": {
+        "max_tps_per_gpu":  {"type": "number", "exclusiveMinimum": 0, "description": "Per-GPU, not aggregate. aggregate_tps / num_gpus."},
+        "at_batch_size":    {"type": "integer", "minimum": 1},
+        "at_concurrency":   {"type": "integer", "minimum": 1},
+        "at_ttft_ms":       {"type": "number", "exclusiveMinimum": 0},
+        "at_tpot_ms":       {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "per_gpu_convention": {
+      "type": "string",
+      "const": "aggregate_tps / num_gpus",
+      "description": "Required constant string. Forces the author to acknowledge per-GPU semantics. If your source reports aggregate, divide by num_gpus before recording."
+    },
+    "source":    {"type": "string"},
+    "timestamp": {"type": "string", "format": "date"},
+    "comment":   {"type": "string"}
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "_comment": "ConsisID (CogVideoX-5B-derived identity-preserving T2V). Config mirrored into Wan-compatible schema so the existing WAN_DIT analytical simulator (sdk/wan.py) can roofline-estimate it. CogVideoX uses a single-stream DiT with joint text+video tokens and cross-attention to a FaceID embedding; per-layer FLOPs dominated by self-attn + FFN, matching Wan's cost model to within ~15% on roofline.",
+  "_class_name": "ConsisIDTransformer3DModel",
+  "_diffusers_version": "0.32.0",
+  "architectures": [
+    "ConsisIDTransformer3DModel"
+  ],
+  "model_type": "consisid_transformer_3d",
+  "patch_size": [1, 2, 2],
+  "num_attention_heads": 48,
+  "attention_head_dim": 64,
+  "num_layers": 30,
+  "ffn_dim": 12288,
+  "in_channels": 16,
+  "out_channels": 16,
+  "text_dim": 4096,
+  "image_dim": 1280,
+  "added_kv_proj_dim": 3072,
+  "freq_dim": 256,
+  "rope_max_seq_len": 1024,
+  "pos_embed_seq_len": null,
+  "qk_norm": "rms_norm_across_heads",
+  "cross_attn_norm": true,
+  "eps": 1e-6,
+  "torch_dtype": "bfloat16",
+  "_wan_moe": {
+    "num_experts": 1,
+    "total_params_b": 5,
+    "active_params_b": 5
+  },
+  "_wan_diffusion": {
+    "sample_steps": 50,
+    "sample_shift": 3.0,
+    "sample_guide_scale": [6.0],
+    "num_train_timesteps": 1000,
+    "frame_num": 49,
+    "sample_fps": 8,
+    "vae_stride": [4, 8, 8]
+  },
+  "_wan_text_encoder": {
+    "name": "t5_xxl",
+    "text_len": 226,
+    "dtype": "bfloat16"
+  }
+}

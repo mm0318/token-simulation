@@ -1,0 +1,35 @@
+# AMD Instinct MI355X (CDNA4, 8 XCDs, 288 GB HBM3e)
+# AMD 数据中心 GPU，XGMI 全互联
+# 无实测 kernel 数据；HYBRID 模式自动 fallback 到 empirical (SOL/0.4)
+# 注: SDK 的 GEMM/MoE SOL 公式基于 NVIDIA TC 架构设计，
+#     AMD CDNA4 的 matrix engine 结构不同，SOL 估算仅供参考
+
+data_dir: data/mi355x
+gpu:
+  mem_bw: 8000000000000 # 8 TB/s HBM3e
+  mem_bw_empirical_scaling_factor: 0.8
+  mem_empirical_constant_latency: 0.000003 # 3us
+  mem_capacity: 309237645312 # 288 GiB
+  float16_tc_flops: 2516600000000000 # 2516.6 TFLOPS BF16/FP16 dense
+  int8_tc_flops: 5033000000000000 # 5033 TOPS INT8
+  fp8_tc_flops: 5033000000000000 # 5033 TFLOPS FP8 dense
+  fp4_tc_flops: 10066000000000000 # 10066 TFLOPS FP4 dense
+  power: 750  # Watt TDP
+  sm_version: 0  # AMD CDNA4, not NVIDIA SM
+
+node:
+  num_gpus_per_node: 8  # AMD OAM 服务器 8 卡
+  inter_node_bw: 50000000000  # Byte/s per GPU, single direction, IB
+  intra_node_bw: 537500000000  # Byte/s per GPU, single direction, XGMI 1075 GB/s bidi / 2
+  interconnect_topology: fullmesh  # XGMI full-mesh (direct GPU-to-GPU links, per-link = intra_node_bw / (N-1))
+  pcie_bw: 64000000000  # Byte/s, single direction, PCIe Gen5
+  p2p_latency: 0.00001  # 10us XGMI (EST)
+
+misc:
+  nccl_mem:
+    1: 0
+    2: 358612992 # 342MB
+    4: 411041792 # 392MB
+    8: 411041792 # 392MB
+  other_mem: 3758096384 # 3.5GB
+  nccl_version: '2.27.3'

@@ -1,0 +1,45 @@
+{
+  "_comment": "HunyuanVideo (Tencent) 13B DiT for T2V. Config mirrored into Wan-compatible schema so the existing WAN_DIT analytical simulator (sdk/wan.py) can roofline-estimate it. Real HunyuanVideo is a dual-stream MMDiT (20 double blocks + 40 single blocks); here we represent aggregate structure as 40 transformer-equivalent layers with joint self-attention + text cross-attention, which gets the per-layer FLOPs right to within ~15%. TRUE per-MMDiT-variant op calibration is a follow-up.",
+  "_class_name": "HunyuanVideoTransformer3DModel",
+  "_diffusers_version": "0.32.0",
+  "architectures": [
+    "HunyuanVideoTransformer3DModel"
+  ],
+  "model_type": "hunyuan_video_transformer_3d",
+  "patch_size": [1, 2, 2],
+  "num_attention_heads": 24,
+  "attention_head_dim": 128,
+  "num_layers": 40,
+  "ffn_dim": 12288,
+  "in_channels": 16,
+  "out_channels": 16,
+  "text_dim": 4096,
+  "image_dim": null,
+  "added_kv_proj_dim": null,
+  "freq_dim": 256,
+  "rope_max_seq_len": 1024,
+  "pos_embed_seq_len": null,
+  "qk_norm": "rms_norm_across_heads",
+  "cross_attn_norm": true,
+  "eps": 1e-6,
+  "torch_dtype": "bfloat16",
+  "_wan_moe": {
+    "num_experts": 1,
+    "total_params_b": 13,
+    "active_params_b": 13
+  },
+  "_wan_diffusion": {
+    "sample_steps": 50,
+    "sample_shift": 7.0,
+    "sample_guide_scale": [6.0],
+    "num_train_timesteps": 1000,
+    "frame_num": 129,
+    "sample_fps": 24,
+    "vae_stride": [4, 8, 8]
+  },
+  "_wan_text_encoder": {
+    "name": "llava_llama3",
+    "text_len": 256,
+    "dtype": "float16"
+  }
+}

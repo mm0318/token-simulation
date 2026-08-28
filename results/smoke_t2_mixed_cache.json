@@ -1,0 +1,551 @@
+[
+  {
+    "phase": "decode",
+    "model_name": "DeepSeek-V3",
+    "model_path": "deepseek-ai/DeepSeek-V3",
+    "gpu": "h20",
+    "tp": 8,
+    "dp": 1,
+    "ep": 8,
+    "par_label": "g8_tp8dp1ep8",
+    "total_gpus": 8,
+    "quant": "fp8",
+    "isl": 4000,
+    "batch_size": 39,
+    "oom": false,
+    "ttft_ms": 0,
+    "tpot_ms": 31.929,
+    "tokens_s_gpu": 152.682,
+    "tokens_s": 1221.455,
+    "seq_s": 6.138,
+    "seq_s_gpu": 0.767,
+    "global_bs": 39,
+    "concurrency": 39,
+    "memory_gib": 96.055,
+    "parallel_str": "tp8pp1dp1etp1ep8",
+    "num_gpus": 8,
+    "flops_breakdown": {
+      "GEMM": {
+        "gflops_step": 353.6042,
+        "gflops_tok": 9.0668,
+        "pct": 35.19,
+        "op_count": 4
+      },
+      "Elementwise / Norm": {
+        "gflops_step": 0.0,
+        "gflops_tok": 0.0,
+        "pct": 0.0,
+        "op_count": 3
+      },
+      "Attention": {
+        "gflops_step": 441.6204,
+        "gflops_tok": 11.3236,
+        "pct": 43.95,
+        "op_count": 1
+      },
+      "MoE Communication": {
+        "gflops_step": 0.0,
+        "gflops_tok": 0.0,
+        "pct": 0.0,
+        "op_count": 1
+      },
+      "MoE Compute": {
+        "gflops_step": 209.5432,
+        "gflops_tok": 5.3729,
+        "pct": 20.85,
+        "op_count": 1
+      }
+    },
+    "breakdown": [
+      {
+        "component": "Full Attn Compute",
+        "latency_ms": 6.464,
+        "percentage": 20.2,
+        "description": "generation_attention (query_wideep_generation_mla, memory): attn b=39 s=4193 n=?/n_kv=? h=?  → 单次 0.1020 ms × 61 层 = 6.221 ms\ngeneration_qkv_a_proj_gemm (query_gemm, compute): GEMM 39×2112×7168 (fp8)  → 单次 0.0040 ms × 61 层 = 0.243 ms"
+      },
+      {
+        "component": "Logits + Other",
+        "latency_ms": 0.0,
+        "percentage": 0.0,
+        "description": "generation_embedding (query_mem_op, memory): mem-op 559,104B  → 单次 0.0001 ms × 1 层 = 0.000 ms"
+      },
+      {
+        "component": "* Elementwise / Norm",
+        "latency_ms": 0.04,
+        "percentage": 0.1,
+        "description": "generation_add_norm_1 (query_mem_op, memory): mem-op 2,236,416B  → 单次 0.0005 ms × 61 层 = 0.033 ms\ngeneration_act_gate (query_mem_op, memory): mem-op 479,232B  → 单次 0.0001 ms × 61 层 = 0.007 ms"
+      },
+      {
+        "component": "* GEMM",
+        "latency_ms": 0.951,
+        "percentage": 3.0,
+        "description": "generation_gate_ffn1_gemm (query_gemm, compute): GEMM 39×4096×7168 (fp8)  → 单次 0.0077 ms × 61 层 = 0.472 ms\ngeneration_downscale_gemm (query_gemm, compute): GEMM 39×2112×7168 (fp8)  → 单次 0.0040 ms × 61 层 = 0.243 ms\ngeneration_ffn2_gemm (query_gemm, compute): GEMM 39×7168×2048 (fp8)  → 单次 0.0039 ms × 61 层 = 0.236 ms"
+      },
+      {
+        "component": "* MoE Communication",
+        "latency_ms": 3.51,
+        "percentage": 11.0,
+        "description": "generation_moe_pre_dispatch (query_moe_alltoall_ll, compute): MoE-AllToAll tok=39·topk=8, H=7168, D+C=2,236,416+4,472,832B, intra on bw=450,000,000,000B/s  → 单次 0.0575 ms × 61 层 = 3.510 ms"
+      },
+      {
+        "component": "* MoE Compute",
+        "latency_ms": 20.979,
+        "percentage": 65.7,
+        "description": "generation_moe (query_moe, memory): MoE tok=39·topk=8, H=7168, I=2048, E=256/EP=8  → 单次 0.3439 ms × 61 层 = 20.979 ms"
+      }
+    ]
+  },
+  {
+    "phase": "decode",
+    "model_name": "DeepSeek-V3",
+    "model_path": "deepseek-ai/DeepSeek-V3",
+    "gpu": "h20",
+    "tp": 1,
+    "dp": 8,
+    "ep": 8,
+    "par_label": "g8_tp1dp8ep8",
+    "total_gpus": 8,
+    "quant": "fp8",
+    "isl": 4000,
+    "batch_size": 39,
+    "oom": false,
+    "ttft_ms": 0,
+    "tpot_ms": 49.625,
+    "tokens_s_gpu": 785.894,
+    "tokens_s": 6287.155,
+    "seq_s": 31.594,
+    "seq_s_gpu": 3.949,
+    "global_bs": 312,
+    "concurrency": 312,
+    "memory_gib": 95.672,
+    "parallel_str": "tp1pp1dp8etp1ep8",
+    "num_gpus": 8,
+    "flops_breakdown": {
+      "GEMM": {
+        "gflops_step": 353.6042,
+        "gflops_tok": 9.0668,
+        "pct": 6.36,
+        "op_count": 4
+      },
+      "Elementwise / Norm": {
+        "gflops_step": 0.0,
+        "gflops_tok": 0.0,
+        "pct": 0.0,
+        "op_count": 3
+      },
+      "Attention": {
+        "gflops_step": 3532.9628,
+        "gflops_tok": 90.5888,
+        "pct": 63.51,
+        "op_count": 1
+      },
+      "MoE Communication": {
+        "gflops_step": 0.0,
+        "gflops_tok": 0.0,
+        "pct": 0.0,
+        "op_count": 1
+      },
+      "MoE Compute": {
+        "gflops_step": 1676.3459,
+        "gflops_tok": 42.9832,
+        "pct": 30.13,
+        "op_count": 1
+      }
+    },
+    "breakdown": [
+      {
+        "component": "Full Attn Compute",
+        "latency_ms": 24.115,
+        "percentage": 48.5,
+        "description": "generation_attention (query_wideep_generation_mla, compute): attn b=39 s=4193 n=?/n_kv=? h=?  → 单次 0.3913 ms × 61 层 = 23.871 ms\ngeneration_qkv_a_proj_gemm (query_gemm, compute): GEMM 39×2112×7168 (fp8)  → 单次 0.0040 ms × 61 层 = 0.243 ms"
+      },
+      {
+        "component": "Logits + Other",
+        "latency_ms": 0.0,
+        "percentage": 0.0,
+        "description": "generation_embedding (query_mem_op, memory): mem-op 559,104B  → 单次 0.0001 ms × 1 层 = 0.000 ms"
+      },
+      {
+        "component": "* Elementwise / Norm",
+        "latency_ms": 0.04,
+        "percentage": 0.1,
+        "description": "generation_add_norm_1 (query_mem_op, memory): mem-op 2,236,416B  → 单次 0.0005 ms × 61 层 = 0.033 ms\ngeneration_act_gate (query_mem_op, memory): mem-op 479,232B  → 单次 0.0001 ms × 61 层 = 0.007 ms"
+      },
+      {
+        "component": "* GEMM",
+        "latency_ms": 0.951,
+        "percentage": 1.9,
+        "description": "generation_gate_ffn1_gemm (query_gemm, compute): GEMM 39×4096×7168 (fp8)  → 单次 0.0077 ms × 61 层 = 0.472 ms\ngeneration_downscale_gemm (query_gemm, compute): GEMM 39×2112×7168 (fp8)  → 单次 0.0040 ms × 61 层 = 0.243 ms\ngeneration_ffn2_gemm (query_gemm, compute): GEMM 39×7168×2048 (fp8)  → 单次 0.0039 ms × 61 层 = 0.236 ms"
+      },
+      {
+        "component": "* MoE Communication",
+        "latency_ms": 3.51,
+        "percentage": 7.1,
+        "description": "generation_moe_pre_dispatch (query_moe_alltoall_ll, compute): MoE-AllToAll tok=39·topk=8, H=7168, D+C=2,236,416+4,472,832B, intra on bw=450,000,000,000B/s  → 单次 0.0575 ms × 61 层 = 3.510 ms"
+      },
+      {
+        "component": "* MoE Compute",
+        "latency_ms": 21.062,
+        "percentage": 42.4,
+        "description": "generation_moe (query_moe, memory): MoE tok=312·topk=8, H=7168, I=2048, E=256/EP=8  → 单次 0.3453 ms × 61 层 = 21.062 ms"
+      }
+    ]
+  },
+  {
+    "phase": "decode",
+    "model_name": "DeepSeek-V3",
+    "model_path": "deepseek-ai/DeepSeek-V3",
+    "gpu": "h20",
+    "tp": 4,
+    "dp": 2,
+    "ep": 8,
+    "par_label": "g8_tp4dp2ep8",
+    "total_gpus": 8,
+    "quant": "fp8",
+    "isl": 4000,
+    "batch_size": 39,
+    "oom": false,
+    "ttft_ms": 0,
+    "tpot_ms": 32.666,
+    "tokens_s_gpu": 298.474,
+    "tokens_s": 2387.789,
+    "seq_s": 11.999,
+    "seq_s_gpu": 1.5,
+    "global_bs": 78,
+    "concurrency": 78,
+    "memory_gib": 96.055,
+    "parallel_str": "tp4pp1dp2etp1ep8",
+    "num_gpus": 8,
+    "flops_breakdown": {
+      "GEMM": {
+        "gflops_step": 353.6042,
+        "gflops_tok": 9.0668,
+        "pct": 21.35,
+        "op_count": 4
+      },
+      "Elementwise / Norm": {
+        "gflops_step": 0.0,
+        "gflops_tok": 0.0,
+        "pct": 0.0,
+        "op_count": 3
+      },
+      "Attention": {
+        "gflops_step": 883.2407,
+        "gflops_tok": 22.6472,
+        "pct": 53.34,
+        "op_count": 1
+      },
+      "MoE Communication": {
+        "gflops_step": 0.0,
+        "gflops_tok": 0.0,
+        "pct": 0.0,
+        "op_count": 1
+      },
+      "MoE Compute": {
+        "gflops_step": 419.0865,
+        "gflops_tok": 10.7458,
+        "pct": 25.31,
+        "op_count": 1
+      }
+    },
+    "breakdown": [
+      {
+        "component": "Full Attn Compute",
+        "latency_ms": 7.189,
+        "percentage": 22.0,
+        "description": "generation_attention (query_wideep_generation_mla, memory): attn b=39 s=4193 n=?/n_kv=? h=?  → 单次 0.1139 ms × 61 层 = 6.946 ms\ngeneration_qkv_a_proj_gemm (query_gemm, compute): GEMM 39×2112×7168 (fp8)  → 单次 0.0040 ms × 61 层 = 0.243 ms"
+      },
+      {
+        "component": "Logits + Other",
+        "latency_ms": 0.0,
+        "percentage": 0.0,
+        "description": "generation_embedding (query_mem_op, memory): mem-op 559,104B  → 单次 0.0001 ms × 1 层 = 0.000 ms"
+      },
+      {
+        "component": "* Elementwise / Norm",
+        "latency_ms": 0.04,
+        "percentage": 0.1,
+        "description": "generation_add_norm_1 (query_mem_op, memory): mem-op 2,236,416B  → 单次 0.0005 ms × 61 层 = 0.033 ms\ngeneration_act_gate (query_mem_op, memory): mem-op 479,232B  → 单次 0.0001 ms × 61 层 = 0.007 ms"
+      },
+      {
+        "component": "* GEMM",
+        "latency_ms": 0.951,
+        "percentage": 2.9,
+        "description": "generation_gate_ffn1_gemm (query_gemm, compute): GEMM 39×4096×7168 (fp8)  → 单次 0.0077 ms × 61 层 = 0.472 ms\ngeneration_downscale_gemm (query_gemm, compute): GEMM 39×2112×7168 (fp8)  → 单次 0.0040 ms × 61 层 = 0.243 ms\ngeneration_ffn2_gemm (query_gemm, compute): GEMM 39×7168×2048 (fp8)  → 单次 0.0039 ms × 61 层 = 0.236 ms"
+      },
+      {
+        "component": "* MoE Communication",
+        "latency_ms": 3.51,
+        "percentage": 10.7,
+        "description": "generation_moe_pre_dispatch (query_moe_alltoall_ll, compute): MoE-AllToAll tok=39·topk=8, H=7168, D+C=2,236,416+4,472,832B, intra on bw=450,000,000,000B/s  → 单次 0.0575 ms × 61 层 = 3.510 ms"
+      },
+      {
+        "component": "* MoE Compute",
+        "latency_ms": 20.991,
+        "percentage": 64.2,
+        "description": "generation_moe (query_moe, memory): MoE tok=78·topk=8, H=7168, I=2048, E=256/EP=8  → 单次 0.3441 ms × 61 层 = 20.991 ms"
+      }
+    ]
+  },
+  {
+    "phase": "decode",
+    "model_name": "DeepSeek-V3",
+    "model_path": "deepseek-ai/DeepSeek-V3",
+    "gpu": "h20",
+    "tp": 2,
+    "dp": 4,
+    "ep": 8,
+    "par_label": "g8_tp2dp4ep8",
+    "total_gpus": 8,
+    "quant": "fp8",
+    "isl": 4000,
+    "batch_size": 39,
+    "oom": false,
+    "ttft_ms": 0,
+    "tpot_ms": 37.669,
+    "tokens_s_gpu": 517.67,
+    "tokens_s": 4141.362,
+    "seq_s": 20.811,
+    "seq_s_gpu": 2.601,
+    "global_bs": 156,
+    "concurrency": 156,
+    "memory_gib": 96.006,
+    "parallel_str": "tp2pp1dp4etp1ep8",
+    "num_gpus": 8,
+    "flops_breakdown": {
+      "GEMM": {
+        "gflops_step": 353.6042,
+        "gflops_tok": 9.0668,
+        "pct": 11.95,
+        "op_count": 4
+      },
+      "Elementwise / Norm": {
+        "gflops_step": 0.0,
+        "gflops_tok": 0.0,
+        "pct": 0.0,
+        "op_count": 3
+      },
+      "Attention": {
+        "gflops_step": 1766.4814,
+        "gflops_tok": 45.2944,
+        "pct": 59.71,
+        "op_count": 1
+      },
+      "MoE Communication": {
+        "gflops_step": 0.0,
+        "gflops_tok": 0.0,
+        "pct": 0.0,
+        "op_count": 1
+      },
+      "MoE Compute": {
+        "gflops_step": 838.1729,
+        "gflops_tok": 21.4916,
+        "pct": 28.33,
+        "op_count": 1
+      }
+    },
+    "breakdown": [
+      {
+        "component": "Full Attn Compute",
+        "latency_ms": 12.179,
+        "percentage": 32.3,
+        "description": "generation_attention (query_wideep_generation_mla, compute): attn b=39 s=4193 n=?/n_kv=? h=?  → 单次 0.1957 ms × 61 层 = 11.936 ms\ngeneration_qkv_a_proj_gemm (query_gemm, compute): GEMM 39×2112×7168 (fp8)  → 单次 0.0040 ms × 61 层 = 0.243 ms"
+      },
+      {
+        "component": "Logits + Other",
+        "latency_ms": 0.0,
+        "percentage": 0.0,
+        "description": "generation_embedding (query_mem_op, memory): mem-op 559,104B  → 单次 0.0001 ms × 1 层 = 0.000 ms"
+      },
+      {
+        "component": "* Elementwise / Norm",
+        "latency_ms": 0.04,
+        "percentage": 0.1,
+        "description": "generation_add_norm_1 (query_mem_op, memory): mem-op 2,236,416B  → 单次 0.0005 ms × 61 层 = 0.033 ms\ngeneration_act_gate (query_mem_op, memory): mem-op 479,232B  → 单次 0.0001 ms × 61 层 = 0.007 ms"
+      },
+      {
+        "component": "* GEMM",
+        "latency_ms": 0.951,
+        "percentage": 2.5,
+        "description": "generation_gate_ffn1_gemm (query_gemm, compute): GEMM 39×4096×7168 (fp8)  → 单次 0.0077 ms × 61 层 = 0.472 ms\ngeneration_downscale_gemm (query_gemm, compute): GEMM 39×2112×7168 (fp8)  → 单次 0.0040 ms × 61 层 = 0.243 ms\ngeneration_ffn2_gemm (query_gemm, compute): GEMM 39×7168×2048 (fp8)  → 单次 0.0039 ms × 61 层 = 0.236 ms"
+      },
+      {
+        "component": "* MoE Communication",
+        "latency_ms": 3.51,
+        "percentage": 9.3,
+        "description": "generation_moe_pre_dispatch (query_moe_alltoall_ll, compute): MoE-AllToAll tok=39·topk=8, H=7168, D+C=2,236,416+4,472,832B, intra on bw=450,000,000,000B/s  → 单次 0.0575 ms × 61 层 = 3.510 ms"
+      },
+      {
+        "component": "* MoE Compute",
+        "latency_ms": 21.015,
+        "percentage": 55.7,
+        "description": "generation_moe (query_moe, memory): MoE tok=156·topk=8, H=7168, I=2048, E=256/EP=8  → 单次 0.3445 ms × 61 层 = 21.015 ms"
+      }
+    ]
+  },
+  {
+    "phase": "prefill",
+    "model_name": "DeepSeek-V3",
+    "model_path": "deepseek-ai/DeepSeek-V3",
+    "gpu": "h20",
+    "tp": 1,
+    "dp": 8,
+    "ep": 8,
+    "par_label": "g8_tp1dp8ep8",
+    "total_gpus": 8,
+    "quant": "fp8",
+    "isl": 4000,
+    "batch_size": 39,
+    "oom": true,
+    "ttft_ms": "",
+    "tpot_ms": "",
+    "tokens_s_gpu": "",
+    "breakdown": []
+  },
+  {
+    "phase": "prefill",
+    "model_name": "DeepSeek-V3",
+    "model_path": "deepseek-ai/DeepSeek-V3",
+    "gpu": "h20",
+    "tp": 8,
+    "dp": 1,
+    "ep": 8,
+    "par_label": "g8_tp8dp1ep8",
+    "total_gpus": 8,
+    "quant": "fp8",
+    "isl": 4000,
+    "batch_size": 39,
+    "oom": false,
+    "ttft_ms": 9565.673,
+    "tpot_ms": 0.0,
+    "tokens_s_gpu": 2038.5,
+    "tokens_s": 4.077,
+    "seq_s": 4.077,
+    "seq_s_gpu": 0.51,
+    "global_bs": 39,
+    "concurrency": 39,
+    "memory_gib": 136.419,
+    "parallel_str": "tp8pp1dp1etp1ep8",
+    "num_gpus": 8,
+    "flops_breakdown": {
+      "GEMM": {
+        "gflops_step": 428908.8061,
+        "gflops_tok": 2.7494,
+        "pct": 22.92,
+        "op_count": 4
+      },
+      "Communication": {
+        "gflops_step": 0.0,
+        "gflops_tok": 0.0,
+        "pct": 0.0,
+        "op_count": 2
+      },
+      "Elementwise / Norm": {
+        "gflops_step": 0.0,
+        "gflops_tok": 0.0,
+        "pct": 0.0,
+        "op_count": 3
+      },
+      "Attention": {
+        "gflops_step": 603995.8979,
+        "gflops_tok": 3.8718,
+        "pct": 32.28,
+        "op_count": 1
+      },
+      "MoE Communication": {
+        "gflops_step": 0.0,
+        "gflops_tok": 0.0,
+        "pct": 0.0,
+        "op_count": 1
+      },
+      "MoE Compute": {
+        "gflops_step": 838172.9341,
+        "gflops_tok": 5.3729,
+        "pct": 44.8,
+        "op_count": 1
+      }
+    },
+    "breakdown": [
+      {
+        "component": "Full Attn Compute",
+        "latency_ms": 4202.726,
+        "percentage": 43.9,
+        "description": "context_attention (query_wideep_context_mla, compute): attn b=39 s=4000 n=?/n_kv=? h=?  → 单次 66.9025 ms × 61 层 = 4081.053 ms\ncontext_qkv_a_proj_gemm (query_gemm, compute): GEMM 19500×2112×7168 (fp8)  → 单次 1.9946 ms × 61 层 = 121.673 ms"
+      },
+      {
+        "component": "Logits + Other",
+        "latency_ms": 0.545,
+        "percentage": 0.0,
+        "description": "context_embedding (query_mem_op, memory): mem-op 2,236,416,000B  → 单次 0.5455 ms × 1 层 = 0.545 ms"
+      },
+      {
+        "component": "* Communication",
+        "latency_ms": 530.528,
+        "percentage": 5.5,
+        "description": "context_tp_all_gather (query_nccl, memory): all_gather 8-way, 2,236,416,000B on bw=450,000,000,000B/s  → 单次 4.3486 ms × 61 层 = 265.264 ms\ncontext_tp_reduce_scatter (query_nccl, memory): reduce_scatter 8-way, 2,236,416,000B on bw=450,000,000,000B/s  → 单次 4.3486 ms × 61 层 = 265.264 ms"
+      },
+      {
+        "component": "* Elementwise / Norm",
+        "latency_ms": 136.659,
+        "percentage": 1.4,
+        "description": "context_add_norm_1 (query_mem_op, memory): mem-op 8,945,664,000B  → 单次 2.1819 ms × 61 层 = 133.094 ms\ncontext_act_gate (query_mem_op, memory): mem-op 239,616,000B  → 单次 0.0584 ms × 61 层 = 3.565 ms"
+      },
+      {
+        "component": "* GEMM",
+        "latency_ms": 1327.343,
+        "percentage": 13.9,
+        "description": "context_downscale_gemm (query_gemm, compute): GEMM 156000×2112×7168 (fp8)  → 单次 15.9571 ms × 61 层 = 973.385 ms\ncontext_gate_ffn1_gemm (query_gemm, compute): GEMM 19500×4096×7168 (fp8)  → 单次 3.8684 ms × 61 层 = 235.972 ms\ncontext_ffn2_gemm (query_gemm, compute): GEMM 19500×7168×2048 (fp8)  → 单次 1.9342 ms × 61 层 = 117.986 ms"
+      },
+      {
+        "component": "* MoE Communication",
+        "latency_ms": 536.206,
+        "percentage": 5.6,
+        "description": "context_moe_pre_dispatch (query_moe_alltoall_normal, compute): MoE-AllToAll tok=19500·topk=8, H=7168, D+C=1,118,208,000+2,236,416,000B, intra on bw=450,000,000,000B/s  → 单次 8.7903 ms × 61 层 = 536.206 ms"
+      },
+      {
+        "component": "* MoE Compute",
+        "latency_ms": 2831.665,
+        "percentage": 29.6,
+        "description": "context_moe (query_moe, compute): MoE tok=156000·topk=8, H=7168, I=2048, E=256/EP=8  → 单次 46.4207 ms × 61 层 = 2831.665 ms"
+      }
+    ]
+  },
+  {
+    "phase": "prefill",
+    "model_name": "DeepSeek-V3",
+    "model_path": "deepseek-ai/DeepSeek-V3",
+    "gpu": "h20",
+    "tp": 4,
+    "dp": 2,
+    "ep": 8,
+    "par_label": "g8_tp4dp2ep8",
+    "total_gpus": 8,
+    "quant": "fp8",
+    "isl": 4000,
+    "batch_size": 39,
+    "oom": true,
+    "ttft_ms": "",
+    "tpot_ms": "",
+    "tokens_s_gpu": "",
+    "breakdown": []
+  },
+  {
+    "phase": "prefill",
+    "model_name": "DeepSeek-V3",
+    "model_path": "deepseek-ai/DeepSeek-V3",
+    "gpu": "h20",
+    "tp": 2,
+    "dp": 4,
+    "ep": 8,
+    "par_label": "g8_tp2dp4ep8",
+    "total_gpus": 8,
+    "quant": "fp8",
+    "isl": 4000,
+    "batch_size": 39,
+    "oom": true,
+    "ttft_ms": "",
+    "tpot_ms": "",
+    "tokens_s_gpu": "",
+    "breakdown": []
+  }
+]

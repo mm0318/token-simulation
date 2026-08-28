@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aiconfigurator/bench/d2_comm.schema.json",
+  "title": "Communication-bandwidth case (dimension D2)",
+  "description": "One measured collective-communication bandwidth point (NCCL / HCCL / RCCL / DeepEP). Compared against simulator PerfDatabase.query_nccl() output.",
+  "type": "object",
+  "required": ["id", "system", "num_gpus", "operation", "dtype", "message_size_bytes", "measured_bus_bw_GBs", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "id":                  {"type": "string", "pattern": "^[a-z0-9._-]+$"},
+    "system":              {"type": "string"},
+    "num_gpus":            {"type": "integer", "minimum": 2},
+    "topology":            {"type": "string", "enum": ["nvswitch", "fullmesh", "pcie", "xgmi_fullmesh", "ub_fullmesh", "nvlink5_nvl72", "nvswitch_multinode"]},
+    "operation":           {"type": "string", "enum": ["all_reduce", "all_gather", "reduce_scatter", "alltoall", "broadcast", "pair", "deepep_dispatch", "deepep_combine"]},
+    "dtype":               {"type": "string", "enum": ["float16", "bfloat16", "float32", "fp8", "int8"]},
+    "message_size_bytes":  {"type": "integer", "minimum": 1},
+    "measured_bus_bw_GBs": {"type": "number", "exclusiveMinimum": 0, "description": "Per-GPU bus bandwidth in GB/s (GB = 10^9 bytes). Use NCCL/HCCL bus_bw convention: all_reduce uses 2*(N-1)/N factor, others use (N-1)/N."},
+    "measured_latency_ms": {"type": "number", "exclusiveMinimum": 0},
+    "source":              {"type": "string", "description": "File path + line (data/foo.md#L123) or URL"},
+    "timestamp":           {"type": "string", "format": "date"},
+    "comment":             {"type": "string"}
+  }
+}

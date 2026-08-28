@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aiconfigurator/bench/d1_per_op.schema.json",
+  "title": "Per-op accuracy case (dimension D1)",
+  "description": "Defines a sampling rule over silicon-measured kernel CSVs in src/aiconfigurator/systems/data/. The validator loads rows matching shape_filter and compares against simulator output. No raw measured numbers are stored here — the source of truth is the CSV file itself.",
+  "type": "object",
+  "required": ["id", "op", "system", "backend", "backend_version", "dtype", "silicon_source", "tolerance_pct_strict", "tolerance_pct_loose"],
+  "additionalProperties": false,
+  "properties": {
+    "id":                  {"type": "string", "pattern": "^[a-z0-9._-]+$"},
+    "op":                  {"type": "string", "enum": ["gemm", "context_attention", "generation_attention", "mla_bmm", "moe", "custom_allreduce"]},
+    "system":              {"type": "string"},
+    "backend":             {"type": "string", "enum": ["trtllm", "vllm", "sglang", "simulation"]},
+    "backend_version":     {"type": "string"},
+    "dtype":               {"type": "string", "enum": ["float16", "bfloat16", "fp8", "fp8_block", "fp8_static", "nvfp4", "mxfp4", "int8", "int4"]},
+    "shape_filter":        {"type": "object", "description": "Key/value filter applied to the CSV; unspecified keys match all rows. Values may be lists (IN) or objects with min/max (RANGE)."},
+    "silicon_source":      {"type": "string", "description": "Path to the CSV, relative to repo root"},
+    "tolerance_pct_strict":{"type": "number", "minimum": 0, "maximum": 100},
+    "tolerance_pct_loose": {"type": "number", "minimum": 0, "maximum": 100},
+    "comment":             {"type": "string"}
+  }
+}

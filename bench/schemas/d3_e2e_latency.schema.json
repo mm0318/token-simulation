@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aiconfigurator/bench/d3_e2e_latency.schema.json",
+  "title": "End-to-end latency case (dimension D3)",
+  "description": "One measured end-to-end latency point. Category distinguishes LLM prefill/decode (ttft/tpot), VL compound (vision_ms + llm_ttft + decode), and video-gen (per-step / total seconds).",
+  "type": "object",
+  "required": ["id", "category", "model_hf_id", "system", "num_gpus", "parallelism", "dtype", "workload", "measured", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "id":           {"type": "string", "pattern": "^[a-z0-9._-]+$"},
+    "category":     {"type": "string", "enum": ["llm_decode", "llm_prefill", "vl_compound", "video_gen"]},
+    "model_hf_id":  {"type": "string"},
+    "system":       {"type": "string"},
+    "num_gpus":     {"type": "integer", "minimum": 1},
+    "backend":      {"type": "string", "enum": ["trtllm", "vllm", "sglang", "diffusers", "native"]},
+    "backend_version": {"type": "string"},
+    "parallelism": {
+      "type": "object",
+      "description": "Only include the degrees actually used. All default to 1.",
+      "additionalProperties": false,
+      "properties": {
+        "tp":   {"type": "integer", "minimum": 1},
+        "pp":   {"type": "integer", "minimum": 1},
+        "dp":   {"type": "integer", "minimum": 1},
+        "ep":   {"type": "integer", "minimum": 1},
+        "moe_tp":{"type": "integer", "minimum": 1},
+        "sp":   {"type": "integer", "minimum": 1},
+        "fsdp": {"type": "integer", "minimum": 1},
+        "dp_attn":{"type": "boolean"}
+      }
+    },
+    "dtype":        {"type": "string", "enum": ["float16", "bfloat16", "fp8", "fp8_block", "nvfp4", "mxfp4"]},
+    "workload": {
+      "type": "object",
+      "description": "LLM: isl/osl/batch_size/concurrency. VL: adds image_size/num_images. Video-gen: frames/height/width/sample_steps/cfg_factor."
+    },
+    "measured": {
+      "type": "object",
+      "description": "Whichever metrics are observed. Keys include ttft_ms, tpot_ms, tps_per_gpu, total_s, per_step_ms, vae_decode_ms, vision_ms, etc.",
+      "minProperties": 1
+    },
+    "source":       {"type": "string"},
+    "timestamp":    {"type": "string", "format": "date"},
+    "comment":      {"type": "string"}
+  }
+}

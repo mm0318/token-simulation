@@ -1,0 +1,156 @@
+{
+  "description": "每个模型在各类别下的标准运行参数（单一数据源）。API 1 根据此配置进行参数指纹比对和智能缓存决策。",
+  "decode": {
+    "DeepSeek-V3": {
+      "model_path": "deepseek-ai/DeepSeek-V3",
+      "isl": "4000 32000 64000",
+      "osl": 200,
+      "quant": "best",
+      "db_mode": "sol empirical",
+      "parallel": "best-parallel",
+      "tpot_slo": 50,
+      "wordy": true
+    },
+    "GLM5": {
+      "model_path": "zai-org/GLM-5",
+      "isl": "4000 32000 64000",
+      "osl": 200,
+      "quant": "best",
+      "db_mode": "sol empirical",
+      "parallel": "best-parallel",
+      "tpot_slo": 50,
+      "wordy": true
+    },
+    "MiniMax-M2.5": {
+      "model_path": "MiniMaxAI/MiniMax-M2.5",
+      "isl": "4000 32000 64000",
+      "osl": 200,
+      "quant": "best",
+      "db_mode": "sol empirical",
+      "parallel": "best-parallel",
+      "tpot_slo": 50,
+      "wordy": true
+    },
+    "Qwen3-235B-A22B-FP8": {
+      "model_path": "Qwen/Qwen3-235B-A22B-FP8",
+      "isl": "4000 32000 64000",
+      "osl": 200,
+      "quant": "best",
+      "db_mode": "sol empirical",
+      "parallel": "best-parallel",
+      "tpot_slo": 50,
+      "wordy": true
+    },
+    "Qwen3-32B": {
+      "model_path": "Qwen/Qwen3-32B-FP8",
+      "isl": "4000 32000 64000",
+      "osl": 200,
+      "quant": "best",
+      "db_mode": "sol empirical",
+      "parallel": "best-parallel",
+      "tpot_slo": 50,
+      "wordy": true
+    },
+    "Qwen3.5-397B-A17B": {
+      "model_path": "Qwen/Qwen3.5-397B-A17B",
+      "isl": "4000 32000 64000",
+      "osl": 200,
+      "quant": "best",
+      "db_mode": "sol empirical",
+      "parallel": "best-parallel",
+      "tpot_slo": 50,
+      "wordy": true
+    }
+  },
+  "prefill": {
+    "DeepSeek-V3": {
+      "model_path": "deepseek-ai/DeepSeek-V3",
+      "isl": "4000 32000 64000",
+      "quant": "best",
+      "db_mode": "sol empirical",
+      "parallel": "best-parallel",
+      "ttft_slo": 5,
+      "wordy": true
+    },
+    "GLM5": {
+      "model_path": "zai-org/GLM-5",
+      "isl": "4000 32000 64000",
+      "quant": "best",
+      "db_mode": "sol empirical",
+      "parallel": "best-parallel",
+      "ttft_slo": 5,
+      "wordy": true
+    },
+    "MiniMax-M2.5": {
+      "model_path": "MiniMaxAI/MiniMax-M2.5",
+      "isl": "4000 32000 64000",
+      "quant": "best",
+      "db_mode": "sol empirical",
+      "parallel": "best-parallel",
+      "ttft_slo": 5,
+      "wordy": true
+    },
+    "Qwen3-235B-A22B-FP8": {
+      "model_path": "Qwen/Qwen3-235B-A22B-FP8",
+      "isl": "4000 32000 64000",
+      "quant": "best",
+      "db_mode": "sol empirical",
+      "parallel": "best-parallel",
+      "ttft_slo": 5,
+      "wordy": true
+    },
+    "Qwen3-32B": {
+      "model_path": "Qwen/Qwen3-32B-FP8",
+      "isl": "4000 32000 64000",
+      "quant": "best",
+      "db_mode": "sol empirical",
+      "parallel": "best-parallel",
+      "ttft_slo": 5,
+      "wordy": true
+    },
+    "Qwen3.5-397B-A17B": {
+      "model_path": "Qwen/Qwen3.5-397B-A17B",
+      "isl": "4000 32000 64000",
+      "quant": "best",
+      "db_mode": "sol empirical",
+      "parallel": "best-parallel",
+      "ttft_slo": 5,
+      "wordy": true
+    }
+  },
+  "vl": {
+    "Qwen2.5-VL-72B-Instruct": {
+      "model_path": "Qwen/Qwen2.5-VL-72B-Instruct",
+      "isl": "1024",
+      "osl": 256,
+      "quant": "fp8",
+      "db_mode": "empirical",
+      "image_h": 1024,
+      "image_w": 1024,
+      "num_images": 1,
+      "num_gpus": 1
+    },
+    "Qwen2.5-VL-7B-Instruct": {
+      "model_path": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "isl": "1024",
+      "osl": 256,
+      "quant": "fp8",
+      "db_mode": "empirical",
+      "image_h": 1024,
+      "image_w": 1024,
+      "num_images": 1,
+      "num_gpus": 1
+    }
+  },
+  "wan": {
+    "Wan2.2-I2V-A14B": {
+      "model_path": "Wan-AI/Wan2.2-I2V-A14B",
+      "frames": 81,
+      "height": 720,
+      "width": 1280,
+      "num_gpus": 1,
+      "sample_steps": 40,
+      "cfg_factor": 2
+    }
+  }
+}

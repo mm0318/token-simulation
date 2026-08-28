@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aiconfigurator/bench/d5_scale_up.schema.json",
+  "title": "NVL72 scale-up case (dimension D5)",
+  "description": "Large-scale (num_gpus>=32 or EP>=32) measurement on NVL72-class systems (GB200 NVL72 / GB300 NVL72 / L20A / Vera Rubin).",
+  "type": "object",
+  "required": ["id", "model_hf_id", "system", "num_gpus", "parallelism", "dtype", "measured", "per_gpu_convention", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "id":          {"type": "string", "pattern": "^[a-z0-9._-]+$"},
+    "model_hf_id": {"type": "string"},
+    "system":      {"type": "string"},
+    "node_type":   {"type": "string", "enum": ["nvl72", "nvl36", "standalone", "rack"]},
+    "num_gpus":    {"type": "integer", "minimum": 16},
+    "backend":     {"type": "string"},
+    "backend_version": {"type": "string"},
+    "parallelism": {
+      "type": "object",
+      "required": ["ep"],
+      "additionalProperties": false,
+      "properties": {
+        "tp":   {"type": "integer", "minimum": 1},
+        "pp":   {"type": "integer", "minimum": 1},
+        "dp":   {"type": "integer", "minimum": 1},
+        "ep":   {"type": "integer", "minimum": 1},
+        "moe_tp":{"type": "integer", "minimum": 1},
+        "dp_attn":{"type": "boolean"}
+      }
+    },
+    "dtype":       {"type": "string", "enum": ["float16", "bfloat16", "fp8", "fp8_block", "nvfp4", "mxfp4"]},
+    "workload":    {"type": "object"},
+    "measured": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "tpot_ms":         {"type": "number", "exclusiveMinimum": 0},
+        "ttft_ms":         {"type": "number", "exclusiveMinimum": 0},
+        "tps_per_gpu":     {"type": "number", "exclusiveMinimum": 0},
+        "tps_aggregate":   {"type": "number", "exclusiveMinimum": 0},
+        "at_batch_size":   {"type": "integer", "minimum": 1}
+      }
+    },
+    "per_gpu_convention": {
+      "type": "string",
+      "const": "aggregate_tps / num_gpus",
+      "description": "Required constant string. D5 frequently reports aggregate numbers; divide explicitly."
+    },
+    "source":    {"type": "string"},
+    "timestamp": {"type": "string", "format": "date"},
+    "comment":   {"type": "string"}
+  }
+}

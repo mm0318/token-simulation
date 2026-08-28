@@ -1,0 +1,38 @@
+# Huawei Ascend 950PR (Atlas 350 标卡, 昇腾架构, 对标 RTX Pro 5000-72G)
+# PCIe 5.0 推理卡, 无 GPU 直连
+# 无实测 kernel 数据；HYBRID 模式自动 fallback 到 empirical (SOL/0.4)
+# 注: SDK 的 GEMM/MoE SOL 公式基于 NVIDIA TC 架构设计，
+#     昇腾 Da Vinci SIMD+SIMT 架构不同，SOL 估算仅供参考
+
+data_dir: data/ascend_950pr # 无实测数据；HYBRID fallback 到 empirical (SOL/0.4)
+gpu:
+  mem_bw: 1600000000000 # 1600 GB/s (HiBL 1.0 华为自研类 HBM)
+  mem_bw_empirical_scaling_factor: 0.8
+  mem_empirical_constant_latency: 0.000003 # 3us
+  mem_capacity: 137438953472 # 128 GiB
+  float16_tc_flops: 425000000000000 # 425 TFLOPS BF16/FP16 dense
+  int8_tc_flops: 800000000000000 # 800 TOPS INT8 (EST: ≈FP8)
+  fp8_tc_flops: 800000000000000 # 800 TFLOPS FP8 (mxfp8)
+  fp4_tc_flops: 1600000000000000 # 1600 TFLOPS FP4 (mxfp4)
+  power: 600  # Watt TDP
+  sm_version: 0  # Huawei Ascend, not NVIDIA SM
+
+node:
+  # 一个 PCIe switch 下 4× Atlas 350 通过 UB fullmesh 直连 (BU 4卡Mesh).
+  # num_gpus_per_node = "高速互联域大小" = 4. 跨 switch 同服务器走 inter_node_bw.
+  num_gpus_per_node: 4
+  inter_node_bw: 50000000000  # Byte/s per GPU, single direction, IB / 跨 switch (EST)
+  # UB fullmesh: 单卡双向总 300 GB/s -> 单向 150 GB/s; 4 卡每张卡 3 条 link, 每 link 单向 50 GB/s
+  intra_node_bw: 150000000000  # Byte/s per GPU, single direction, UB aggregate (3 × 50 GB/s)
+  interconnect_topology: fullmesh  # Huawei UB direct mesh
+  pcie_bw: 64000000000  # Byte/s, single direction, PCIe Gen5 (host I/O only)
+  p2p_latency: 0.00001  # 10us UB (EST, similar to NVLink/XGMI)
+
+misc:
+  nccl_mem:
+    1: 0
+    2: 358612992 # 342MB
+    4: 411041792 # 392MB
+    8: 411041792 # 392MB
+  other_mem: 3758096384 # 3.5GB
+  nccl_version: '2.27.3'

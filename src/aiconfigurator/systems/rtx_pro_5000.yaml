@@ -1,0 +1,36 @@
+# NVIDIA RTX Pro 5000 (Blackwell consumer die, 72 GB GDDR7)
+# PCIe workstation card, no NVLink
+# Uses B200 kernel data (sm_100 Blackwell architecture) in HYBRID mode
+
+data_dir: data/rtx_pro_5000 # 无实测数据；HYBRID fallback 到 empirical (SOL/0.4)
+gpu:
+  mem_bw: 1344000000000 # 1344 GB/s GDDR7
+  mem_bw_empirical_scaling_factor: 0.8
+  mem_empirical_constant_latency: 0.000003 # 3us
+  mem_capacity: 77309411328 # 72 GiB
+  float16_tc_flops: 274000000000000 # 274 TFLOPS BF16/FP16 dense
+  int8_tc_flops: 549000000000000 # 549 TOPS INT8
+  fp8_tc_flops: 549000000000000 # 549 TFLOPS FP8 dense
+  fp4_tc_flops: 1098000000000000 # 1098 TFLOPS FP4 dense
+  power: 250  # Watt TDP (EST)
+  sm_version: 100
+
+node:
+  # 单机 8 卡 (2 socket × 4 GPU, 每 socket 一个 PCIe switch). 抽象成一个
+  # 大 PCIe switch (nvswitch 语义: crossbar). 同 switch 4 卡 P2P 实测 53 GB/s
+  # 单向 (PCIe 5.0 x16); 跨 socket 实测 ~48 GB/s; 取保守值 ~48 GB/s.
+  num_gpus_per_node: 8
+  inter_node_bw: 50000000000  # Byte/s per GPU, IB NDR (跨服务器)
+  intra_node_bw: 48000000000  # Byte/s per GPU, single direction, PCIe Gen5 P2P (跨 socket 保守值)
+  interconnect_topology: pcie  # PCIe switch crossbar (same crossbar physics as nvswitch; distinct empirical efficiency for NCCL — see _NCCL_EMPIRICAL_EFF)
+  pcie_bw: 64000000000  # Byte/s, single direction, PCIe Gen5 H2D
+  p2p_latency: 0.00002  # 20us PCIe P2P (EST, higher than NVLink)
+
+misc:
+  nccl_mem:
+    1: 0
+    2: 358612992 # 342MB
+    4: 411041792 # 392MB
+    8: 411041792 # 392MB
+  other_mem: 3758096384 # 3.5GB
+  nccl_version: '2.27.3'

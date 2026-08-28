@@ -1,0 +1,171 @@
+prefill 重跑开始: 2026年 4月29日 星期三 12时47分07秒 CST  共 6 个
+
+[1/6] ▶ llm-prefill-DeepSeek-V3.md  @  12:47:07
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+Wrote results/llm-prefill-DeepSeek-V3.md  (691608 bytes)
+[1/6] ✅ llm-prefill-DeepSeek-V3.md  用时 16s
+
+[2/6] ▶ llm-prefill-GLM5.md  @  12:47:23
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+Wrote results/llm-prefill-GLM5.md  (613911 bytes)
+[2/6] ✅ llm-prefill-GLM5.md  用时 16s
+
+[3/6] ▶ llm-prefill-MiniMax-M2.5.md  @  12:47:40
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+Wrote results/llm-prefill-MiniMax-M2.5.md  (693927 bytes)
+[3/6] ✅ llm-prefill-MiniMax-M2.5.md  用时 17s
+
+[4/6] ▶ llm-prefill-Qwen3-235B-A22B-FP8.md  @  12:47:57
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+Wrote results/llm-prefill-Qwen3-235B-A22B-FP8.md  (689713 bytes)
+[4/6] ✅ llm-prefill-Qwen3-235B-A22B-FP8.md  用时 14s
+
+[5/6] ▶ llm-prefill-Qwen3-32B.md  @  12:48:11
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+Wrote results/llm-prefill-Qwen3-32B.md  (635525 bytes)
+[5/6] ✅ llm-prefill-Qwen3-32B.md  用时 17s
+
+[6/6] ▶ llm-prefill-Qwen3.5-397B-A17B.md  @  12:48:28
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+Wrote results/llm-prefill-Qwen3.5-397B-A17B.md  (1048132 bytes)
+[6/6] ✅ llm-prefill-Qwen3.5-397B-A17B.md  用时 17s
+
+完成: 2026年 4月29日 星期三 12时48分45秒 CST  ✅ 6 / 6   ❌ 0 / 6

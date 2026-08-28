@@ -1,0 +1,50 @@
+# PPU-M890L (真武芯片, OAM8服务器, 64卡全带宽互联)
+# 规格来源: 阿里PPU芯片规格表
+# 
+# Memory: HBM3e, 96GB, 3400 GB/s
+# Communication: ICN Link 800 GB/s bidi, PCIe 5.0 x16 128 GB/s
+# Performance: 
+#   - Vector FP32: 12.9 TFLOPS
+#   - Tensor TF32: 191 TFLOPS
+#   - Tensor BF16/FP16: 383 TFLOPS
+#   - Tensor INT8: 766 TOPS
+#   - Tensor FP8: 766 TFLOPS
+#   - Tensor FP4: 1532 TFLOPS
+# Power: ~850W
+# ICN Switch: 64个PPU全带宽互联, 112G Serdes, 64端口, 100 GB/s/port
+# 支持双层Scale-up: 1024个PPU
+# 服务器形态: OAM8 (8卡模组, 8个模组共64卡)
+
+data_dir: data/ppu_m890l
+gpu:
+  mem_bw: 3400000000000 # 3400 GB/s
+  mem_bw_empirical_scaling_factor: 0.8
+  mem_empirical_constant_latency: 0.000003 # 3us
+  mem_capacity: 103079215104 # 96 GiB (96 * 1024^3)
+  float16_tc_flops: 383000000000000 # 383 TFLOPS BF16/FP16
+  int8_tc_flops: 766000000000000 # 766 TOPS INT8
+  fp8_tc_flops: 766000000000000 # 766 TFLOPS FP8
+  fp4_tc_flops: 1532000000000000 # 1532 TFLOPS FP4
+  power: 850  # Watt TDP
+  sm_version: 0  # 非 NVIDIA 架构
+
+node:
+  num_gpus_per_node: 64  # ICN64服务器, 64卡全互联 (8个OAM8模组)
+  num_gpus_per_rack: 64  # 单机架64卡
+  inter_rack_bw: 100000000000  # Byte/s per GPU, 双层Scale-up跨机架
+  inter_node_bw: 800000000000  # Byte/s per GPU, ICN Link 800 GB/s bidi / 2 = 400 GB/s per direction * 2 (双向)
+  intra_node_bw: 800000000000  # Byte/s per GPU, ICN Link within node
+  interconnect_topology: icn_switch  # ICN Switch全带宽互联
+  pcie_bw: 128000000000  # Byte/s, single direction, PCIe 5.0 x16
+  p2p_latency: 0.000005  # 5us ICN Link低延迟
+  inter_rack_latency: 0.00001  # 10us 跨机架双层交换
+
+misc:
+  nccl_mem:
+    1: 0
+    2: 358612992 # 342MB
+    4: 411041792 # 392MB
+    8: 411041792 # 392MB
+    64: 411041792 # 392MB
+  other_mem: 3758096384 # 3.5GB
+  nccl_version: '2.27.3'

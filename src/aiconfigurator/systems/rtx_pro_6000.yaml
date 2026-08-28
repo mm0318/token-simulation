@@ -1,0 +1,35 @@
+# NVIDIA RTX Pro 6000 (GB202 full die, Blackwell, 96 GB GDDR7)
+# PCIe workstation card, no NVLink, 4-GPU per node
+# 注: data/rtxpro6000_blackwell_server 目录保留但无 yaml 映射
+
+data_dir: data/rtx_pro_6000 # 无实测数据；HYBRID fallback 到 empirical (SOL/0.4)
+gpu:
+  mem_bw: 1597000000000 # 1597 GB/s GDDR7
+  mem_bw_empirical_scaling_factor: 0.8
+  mem_empirical_constant_latency: 0.000003 # 3us
+  mem_capacity: 103079215104 # 96 GiB
+  float16_tc_flops: 468000000000000 # 468 TFLOPS BF16/FP16 dense
+  int8_tc_flops: 1000000000000000 # 1000 TOPS INT8 (EST: = FP8)
+  fp8_tc_flops: 1000000000000000 # 1000 TFLOPS FP8 dense
+  fp4_tc_flops: 2000000000000000 # 2000 TFLOPS FP4 dense
+  power: 600  # Watt TDP
+  sm_version: 100
+
+node:
+  # 单机 8 卡 (2 socket × 4 GPU, 每 socket 一个 PCIe switch).
+  # 抽象成一个大 PCIe switch (nvswitch 语义: crossbar).
+  num_gpus_per_node: 8
+  inter_node_bw: 50000000000  # Byte/s per GPU, IB NDR (跨服务器)
+  intra_node_bw: 48000000000  # Byte/s per GPU, single direction, PCIe Gen5 P2P (跨 socket 保守值)
+  interconnect_topology: pcie  # PCIe switch crossbar (same crossbar physics as nvswitch; distinct empirical efficiency for NCCL — see _NCCL_EMPIRICAL_EFF)
+  pcie_bw: 64000000000  # Byte/s, single direction, PCIe Gen5 H2D
+  p2p_latency: 0.00002  # 20us PCIe P2P (EST)
+
+misc:
+  nccl_mem:
+    1: 0
+    2: 358612992 # 342MB
+    4: 411041792 # 392MB
+    8: 411041792 # 392MB
+  other_mem: 3758096384 # 3.5GB
+  nccl_version: '2.27.3'

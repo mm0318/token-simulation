@@ -1,0 +1,488 @@
+批量重跑开始: 2026年 4月29日 星期三 12时15分42秒 CST
+总共 15 个报告
+=========================================================
+
+[1/15] ▶ llm-decode-DeepSeek-V3.md  @  12:15:42
+  CMD: python3 -m tools.decode_breakdown.analyze --system h20 h20_96gb b200_sxm b300_sxm gb200 gb300 h100_sxm h800_sxm ascend_950pr a100_sxm h200_sxm l20 mi308x mi355x rtx4090 rtx4090_48gb rtx5090 rtx_pro_5000 rtx_pro_6000 ppu_zw610 ppu_zw810 ppu_zw810e vera_rubin --model deepseek-ai/DeepSeek-V3 --best-parallel --wordy --quant best --db-mode sol empirical --tpot-slo 50 --isl 4000 32000 64000 --osl 200 --report results/llm-decode-DeepSeek-V3.md
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+Wrote results/llm-decode-DeepSeek-V3.md  (707137 bytes)
+[1/15] ✅ llm-decode-DeepSeek-V3.md  用时 31s
+
+[2/15] ▶ llm-decode-GLM5.md  @  12:16:13
+  CMD: python3 -m tools.decode_breakdown.analyze --system h20 h20_96gb b200_sxm b300_sxm gb200 gb300 h100_sxm h800_sxm ascend_950pr a100_sxm h200_sxm l20 mi308x mi355x rtx4090 rtx4090_48gb rtx5090 rtx_pro_5000 rtx_pro_6000 ppu_zw610 ppu_zw810 ppu_zw810e vera_rubin --model zai-org/GLM-5 --best-parallel --wordy --quant best --db-mode sol empirical --tpot-slo 50 --isl 4000 32000 64000 --osl 200 --report results/llm-decode-GLM5.md
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+Wrote results/llm-decode-GLM5.md  (598592 bytes)
+[2/15] ✅ llm-decode-GLM5.md  用时 26s
+
+[3/15] ▶ llm-decode-MiniMax-M2.5.md  @  12:16:39
+  CMD: python3 -m tools.decode_breakdown.analyze --system h20 h20_96gb b200_sxm b300_sxm gb200 gb300 h100_sxm h800_sxm ascend_950pr a100_sxm h200_sxm l20 mi308x mi355x rtx4090 rtx4090_48gb rtx5090 rtx_pro_5000 rtx_pro_6000 ppu_zw610 ppu_zw810 ppu_zw810e vera_rubin --model MiniMaxAI/MiniMax-M2.5 --best-parallel --wordy --quant best --db-mode sol empirical --tpot-slo 50 --isl 4000 32000 64000 --osl 200 --report results/llm-decode-MiniMax-M2.5.md
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+Wrote results/llm-decode-MiniMax-M2.5.md  (726835 bytes)
+[3/15] ✅ llm-decode-MiniMax-M2.5.md  用时 29s
+
+[4/15] ▶ llm-decode-Qwen3-235B-A22B-FP8.md  @  12:17:08
+  CMD: python3 -m tools.decode_breakdown.analyze --system h20 h20_96gb b200_sxm b300_sxm gb200 gb300 h100_sxm h800_sxm ascend_950pr a100_sxm h200_sxm l20 mi308x mi355x rtx4090 rtx4090_48gb rtx5090 rtx_pro_5000 rtx_pro_6000 ppu_zw610 ppu_zw810 ppu_zw810e vera_rubin --model Qwen/Qwen3-235B-A22B-FP8 --best-parallel --wordy --quant best --db-mode sol empirical --tpot-slo 50 --isl 4000 32000 64000 --osl 200 --report results/llm-decode-Qwen3-235B-A22B-FP8.md
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+Wrote results/llm-decode-Qwen3-235B-A22B-FP8.md  (727254 bytes)
+[4/15] ✅ llm-decode-Qwen3-235B-A22B-FP8.md  用时 29s
+
+[5/15] ▶ llm-decode-Qwen3-32B.md  @  12:17:37
+  CMD: python3 -m tools.decode_breakdown.analyze --system h20 h20_96gb b200_sxm b300_sxm gb200 gb300 h100_sxm h800_sxm ascend_950pr a100_sxm h200_sxm l20 mi308x mi355x rtx4090 rtx4090_48gb rtx5090 rtx_pro_5000 rtx_pro_6000 ppu_zw610 ppu_zw810 ppu_zw810e vera_rubin --model Qwen/Qwen3-32B-FP8 --best-parallel --wordy --quant best --db-mode sol empirical --tpot-slo 50 --isl 4000 32000 64000 --osl 200 --report results/llm-decode-Qwen3-32B.md
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+Wrote results/llm-decode-Qwen3-32B.md  (648756 bytes)
+[5/15] ✅ llm-decode-Qwen3-32B.md  用时 31s
+
+[6/15] ▶ llm-decode-Qwen3.5-397B-A17B.md  @  12:18:08
+  CMD: python3 -m tools.decode_breakdown.analyze --system h20 h20_96gb b200_sxm b300_sxm gb200 gb300 h100_sxm h800_sxm ascend_950pr a100_sxm h200_sxm l20 mi308x mi355x rtx4090 rtx4090_48gb rtx5090 rtx_pro_5000 rtx_pro_6000 ppu_zw610 ppu_zw810 ppu_zw810e vera_rubin --model Qwen/Qwen3.5-397B-A17B --best-parallel --wordy --quant best --db-mode sol empirical --tpot-slo 50 --isl 4000 32000 64000 --osl 200 --report results/llm-decode-Qwen3.5-397B-A17B.md
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=32000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=32000: 不支持 FP8
+WARNING:__main__:a100_sxm: 不支持 — 该系统无 FP8/FP4 Tensor Core，float16 精度无法高效运行
+WARNING:__main__:ppu_zw810 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw610 ISL=64000: 不支持 FP8
+WARNING:__main__:ppu_zw810e ISL=64000: 不支持 FP8
+Wrote results/llm-decode-Qwen3.5-397B-A17B.md  (1054417 bytes)
+[6/15] ✅ llm-decode-Qwen3.5-397B-A17B.md  用时 50s
+
+[7/15] ▶ llm-prefill-DeepSeek-V3.md  @  12:18:58
+  CMD: python3 -m tools.prefill_breakdown.analyze --system h20 h20_96gb b200_sxm b300_sxm gb200 gb300 h100_sxm h800_sxm ascend_950pr a100_sxm h200_sxm l20 mi308x mi355x rtx4090 rtx4090_48gb rtx5090 rtx_pro_5000 rtx_pro_6000 ppu_zw610 ppu_zw810 ppu_zw810e vera_rubin --model deepseek-ai/DeepSeek-V3 --best-parallel --wordy --quant best --db-mode sol empirical --ttft-slo 5 --isl 4000 32000 64000 --report results/llm-prefill-DeepSeek-V3.md
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/wuwenchao/work2026/awp/new/GPUMon/token-simulation/tools/prefill_breakdown/analyze.py", line 489, in <module>
+    main()
+  File "/Users/wuwenchao/work2026/awp/new/GPUMon/token-simulation/tools/prefill_breakdown/analyze.py", line 435, in main
+    failed.append((base_cfg, err_msg))
+                   ^^^^^^^^
+NameError: name 'base_cfg' is not defined
+[7/15] ❌ llm-prefill-DeepSeek-V3.md  失败  用时 12s
+
+[8/15] ▶ llm-prefill-GLM5.md  @  12:19:10
+  CMD: python3 -m tools.prefill_breakdown.analyze --system h20 h20_96gb b200_sxm b300_sxm gb200 gb300 h100_sxm h800_sxm ascend_950pr a100_sxm h200_sxm l20 mi308x mi355x rtx4090 rtx4090_48gb rtx5090 rtx_pro_5000 rtx_pro_6000 ppu_zw610 ppu_zw810 ppu_zw810e vera_rubin --model zai-org/GLM-5 --best-parallel --wordy --quant best --db-mode sol empirical --ttft-slo 5 --isl 4000 32000 64000 --report results/llm-prefill-GLM5.md
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/wuwenchao/work2026/awp/new/GPUMon/token-simulation/tools/prefill_breakdown/analyze.py", line 489, in <module>
+    main()
+  File "/Users/wuwenchao/work2026/awp/new/GPUMon/token-simulation/tools/prefill_breakdown/analyze.py", line 435, in main
+    failed.append((base_cfg, err_msg))
+                   ^^^^^^^^
+NameError: name 'base_cfg' is not defined
+[8/15] ❌ llm-prefill-GLM5.md  失败  用时 13s
+
+[9/15] ▶ llm-prefill-MiniMax-M2.5.md  @  12:19:23
+  CMD: python3 -m tools.prefill_breakdown.analyze --system h20 h20_96gb b200_sxm b300_sxm gb200 gb300 h100_sxm h800_sxm ascend_950pr a100_sxm h200_sxm l20 mi308x mi355x rtx4090 rtx4090_48gb rtx5090 rtx_pro_5000 rtx_pro_6000 ppu_zw610 ppu_zw810 ppu_zw810e vera_rubin --model MiniMaxAI/MiniMax-M2.5 --best-parallel --wordy --quant best --db-mode sol empirical --ttft-slo 5 --isl 4000 32000 64000 --report results/llm-prefill-MiniMax-M2.5.md
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/wuwenchao/work2026/awp/new/GPUMon/token-simulation/tools/prefill_breakdown/analyze.py", line 489, in <module>
+    main()
+  File "/Users/wuwenchao/work2026/awp/new/GPUMon/token-simulation/tools/prefill_breakdown/analyze.py", line 435, in main
+    failed.append((base_cfg, err_msg))
+                   ^^^^^^^^
+NameError: name 'base_cfg' is not defined
+[9/15] ❌ llm-prefill-MiniMax-M2.5.md  失败  用时 14s
+
+[10/15] ▶ llm-prefill-Qwen3-235B-A22B-FP8.md  @  12:19:37
+  CMD: python3 -m tools.prefill_breakdown.analyze --system h20 h20_96gb b200_sxm b300_sxm gb200 gb300 h100_sxm h800_sxm ascend_950pr a100_sxm h200_sxm l20 mi308x mi355x rtx4090 rtx4090_48gb rtx5090 rtx_pro_5000 rtx_pro_6000 ppu_zw610 ppu_zw810 ppu_zw810e vera_rubin --model Qwen/Qwen3-235B-A22B-FP8 --best-parallel --wordy --quant best --db-mode sol empirical --ttft-slo 5 --isl 4000 32000 64000 --report results/llm-prefill-Qwen3-235B-A22B-FP8.md
+WARNING:__main__:ppu_zw810e ISL=4000: 不支持 FP8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/wuwenchao/work2026/awp/new/GPUMon/token-simulation/tools/prefill_breakdown/analyze.py", line 489, in <module>
+    main()
+  File "/Users/wuwenchao/work2026/awp/new/GPUMon/token-simulation/tools/prefill_breakdown/analyze.py", line 435, in main
+    failed.append((base_cfg, err_msg))
+                   ^^^^^^^^
+NameError: name 'base_cfg' is not defined
+[10/15] ❌ llm-prefill-Qwen3-235B-A22B-FP8.md  失败  用时 14s
+
+[11/15] ▶ llm-prefill-Qwen3-32B.md  @  12:19:51
+  CMD: python3 -m tools.prefill_breakdown.analyze --system h20 h20_96gb b200_sxm b300_sxm gb200 gb300 h100_sxm h800_sxm ascend_950pr a100_sxm h200_sxm l20 mi308x mi355x rtx4090 rtx4090_48gb rtx5090 rtx_pro_5000 rtx_pro_6000 ppu_zw610 ppu_zw810 ppu_zw810e vera_rubin --model Qwen/Qwen3-32B-FP8 --best-parallel --wordy --quant best --db-mode sol empirical --ttft-slo 5 --isl 4000 32000 64000 --report results/llm-prefill-Qwen3-32B.md
+WARNING:__main__:ppu_zw610 ISL=4000: 不支持 FP8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/wuwenchao/work2026/awp/new/GPUMon/token-simulation/tools/prefill_breakdown/analyze.py", line 489, in <module>
+    main()
+  File "/Users/wuwenchao/work2026/awp/new/GPUMon/token-simulation/tools/prefill_breakdown/analyze.py", line 435, in main
+    failed.append((base_cfg, err_msg))
+                   ^^^^^^^^
+NameError: name 'base_cfg' is not defined
+[11/15] ❌ llm-prefill-Qwen3-32B.md  失败  用时 13s
+
+[12/15] ▶ llm-prefill-Qwen3.5-397B-A17B.md  @  12:20:05
+  CMD: python3 -m tools.prefill_breakdown.analyze --system h20 h20_96gb b200_sxm b300_sxm gb200 gb300 h100_sxm h800_sxm ascend_950pr a100_sxm h200_sxm l20 mi308x mi355x rtx4090 rtx4090_48gb rtx5090 rtx_pro_5000 rtx_pro_6000 ppu_zw610 ppu_zw810 ppu_zw810e vera_rubin --model Qwen/Qwen3.5-397B-A17B --best-parallel --wordy --quant best --db-mode sol empirical --ttft-slo 5 --isl 4000 32000 64000 --report results/llm-prefill-Qwen3.5-397B-A17B.md
+WARNING:__main__:ppu_zw810 ISL=4000: 不支持 FP8
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/wuwenchao/work2026/awp/new/GPUMon/token-simulation/tools/prefill_breakdown/analyze.py", line 489, in <module>
+    main()
+  File "/Users/wuwenchao/work2026/awp/new/GPUMon/token-simulation/tools/prefill_breakdown/analyze.py", line 435, in main
+    failed.append((base_cfg, err_msg))
+                   ^^^^^^^^
+NameError: name 'base_cfg' is not defined
+[12/15] ❌ llm-prefill-Qwen3.5-397B-A17B.md  失败  用时 12s
+
+[13/15] ▶ vl-Qwen2.5-VL-72B-Instruct.md  @  12:20:17
+  CMD: python3 -m tools.vl_breakdown.analyze --system h20 h20_96gb b200_sxm b300_sxm gb200 gb300 h100_sxm h800_sxm ascend_950pr a100_sxm h200_sxm l20 mi308x mi355x rtx4090 rtx4090_48gb rtx5090 rtx_pro_5000 rtx_pro_6000 ppu_zw610 ppu_zw810 ppu_zw810e vera_rubin --model Qwen/Qwen2.5-VL-72B-Instruct --image-size 1024 1024 --num-images 1 --isl 1024 --osl 256 --batch-size 1 --num-gpus 1 --report results/vl-Qwen2.5-VL-72B-Instruct.md
+INFO: Running VL simulation: system=h20, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Quant inference result: quant_algo=None, kv_cache_quant_algo=None, quant_dynamic=None
+INFO: Vision tower detected (Qwen2_5_VLForConditionalGeneration): hidden=1280 layers=32 heads=16 patch=14 spatial_merge=2 deepstack=()
+INFO: Loaded model config for Qwen/Qwen2.5-VL-72B-Instruct: architecture=Qwen2_5_VLForConditionalGeneration, layers=80, n=64, n_kv=8, d=128, hidden_size=8192, inter_size=29568, vocab=152064, context=128000, topk=0, num_experts=0, moe_inter_size=29568, extra_params=None, vision=VisionTowerConfig(hidden_size=1280, intermediate_size=3456, num_attention_heads=16, num_hidden_layers=32, patch_size=14, spatial_merge_size=2, temporal_patch_size=2, in_channels=3, out_hidden_size=8192, num_position_embeddings=0, hidden_act='silu', deepstack_visual_indexes=())
+INFO: Loading database for system='h20', backend='trtllm', version='simulation'
+INFO: Loading database for system='h20', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=h20_96gb, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='h20_96gb', backend='trtllm', version='simulation'
+INFO: Loading database for system='h20_96gb', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=b200_sxm, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='b200_sxm', backend='trtllm', version='simulation'
+INFO: Loading database for system='b200_sxm', backend='sglang', version='0.5.9'
+INFO: Running VL simulation: system=b300_sxm, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='b300_sxm', backend='trtllm', version='simulation'
+INFO: Loading database for system='b300_sxm', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=gb200, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='gb200', backend='trtllm', version='simulation'
+INFO: Loading database for system='gb200', backend='sglang', version='0.5.9'
+INFO: Running VL simulation: system=gb300, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='gb300', backend='trtllm', version='simulation'
+INFO: Loading database for system='gb300', backend='sglang', version='0.5.9'
+INFO: Running VL simulation: system=h100_sxm, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='h100_sxm', backend='trtllm', version='simulation'
+INFO: Loading database for system='h100_sxm', backend='sglang', version='0.5.9'
+INFO: Running VL simulation: system=h800_sxm, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='h800_sxm', backend='trtllm', version='simulation'
+INFO: Loading database for system='h800_sxm', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=ascend_950pr, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='ascend_950pr', backend='trtllm', version='simulation'
+INFO: Loading database for system='ascend_950pr', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=a100_sxm, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='a100_sxm', backend='trtllm', version='simulation'
+INFO: Loading database for system='a100_sxm', backend='sglang', version='0.5.9'
+INFO: Running VL simulation: system=h200_sxm, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='h200_sxm', backend='trtllm', version='simulation'
+INFO: Loading database for system='h200_sxm', backend='sglang', version='0.5.9'
+INFO: Running VL simulation: system=l20, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='l20', backend='trtllm', version='simulation'
+INFO: Loading database for system='l20', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=mi308x, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='mi308x', backend='trtllm', version='simulation'
+INFO: Loading database for system='mi308x', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=mi355x, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='mi355x', backend='trtllm', version='simulation'
+INFO: Loading database for system='mi355x', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=rtx4090, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='rtx4090', backend='trtllm', version='simulation'
+INFO: Loading database for system='rtx4090', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=rtx4090_48gb, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='rtx4090_48gb', backend='trtllm', version='simulation'
+INFO: Loading database for system='rtx4090_48gb', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=rtx5090, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='rtx5090', backend='trtllm', version='simulation'
+INFO: Loading database for system='rtx5090', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=rtx_pro_5000, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='rtx_pro_5000', backend='trtllm', version='simulation'
+INFO: Loading database for system='rtx_pro_5000', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=rtx_pro_6000, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='rtx_pro_6000', backend='trtllm', version='simulation'
+INFO: Loading database for system='rtx_pro_6000', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=ppu_zw610, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='ppu_zw610', backend='trtllm', version='simulation'
+INFO: Loading database for system='ppu_zw610', backend='sglang', version='simulation'
+WARNING: ppu_zw610 ISL=1024: 不支持 FP8
+INFO: Running VL simulation: system=ppu_zw810, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='ppu_zw810', backend='trtllm', version='simulation'
+INFO: Loading database for system='ppu_zw810', backend='sglang', version='simulation'
+WARNING: ppu_zw810 ISL=1024: 不支持 FP8
+INFO: Running VL simulation: system=ppu_zw810e, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='ppu_zw810e', backend='trtllm', version='simulation'
+INFO: Loading database for system='ppu_zw810e', backend='sglang', version='simulation'
+WARNING: ppu_zw810e ISL=1024: 不支持 FP8
+INFO: Running VL simulation: system=vera_rubin, model=Qwen/Qwen2.5-VL-72B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='vera_rubin', backend='trtllm', version='simulation'
+INFO: Loading database for system='vera_rubin', backend='sglang', version='simulation'
+Wrote results/vl-Qwen2.5-VL-72B-Instruct.md  (73720 bytes)
+[13/15] ✅ vl-Qwen2.5-VL-72B-Instruct.md  用时 21s
+
+[14/15] ▶ vl-Qwen2.5-VL-7B-Instruct.md  @  12:20:38
+  CMD: python3 -m tools.vl_breakdown.analyze --system h20 h20_96gb b200_sxm b300_sxm gb200 gb300 h100_sxm h800_sxm ascend_950pr a100_sxm h200_sxm l20 mi308x mi355x rtx4090 rtx4090_48gb rtx5090 rtx_pro_5000 rtx_pro_6000 ppu_zw610 ppu_zw810 ppu_zw810e vera_rubin --model Qwen/Qwen2.5-VL-7B-Instruct --image-size 1024 1024 --num-images 1 --isl 1024 --osl 256 --batch-size 1 --num-gpus 1 --report results/vl-Qwen2.5-VL-7B-Instruct.md
+INFO: Running VL simulation: system=h20, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Quant inference result: quant_algo=None, kv_cache_quant_algo=None, quant_dynamic=None
+INFO: Vision tower detected (Qwen2_5_VLForConditionalGeneration): hidden=1280 layers=32 heads=16 patch=14 spatial_merge=2 deepstack=()
+INFO: Multimodal model detected (Qwen2_5_VLForConditionalGeneration). Reading LLM parameters from 'text_config'.
+INFO: Loaded model config for Qwen/Qwen2.5-VL-7B-Instruct: architecture=Qwen2_5_VLForConditionalGeneration, layers=28, n=28, n_kv=4, d=128, hidden_size=3584, inter_size=18944, vocab=152064, context=128000, topk=0, num_experts=0, moe_inter_size=18944, extra_params=None, vision=VisionTowerConfig(hidden_size=1280, intermediate_size=3420, num_attention_heads=16, num_hidden_layers=32, patch_size=14, spatial_merge_size=2, temporal_patch_size=2, in_channels=3, out_hidden_size=3584, num_position_embeddings=0, hidden_act='silu', deepstack_visual_indexes=())
+INFO: Loading database for system='h20', backend='trtllm', version='simulation'
+INFO: Loading database for system='h20', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=h20_96gb, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='h20_96gb', backend='trtllm', version='simulation'
+INFO: Loading database for system='h20_96gb', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=b200_sxm, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='b200_sxm', backend='trtllm', version='simulation'
+INFO: Loading database for system='b200_sxm', backend='sglang', version='0.5.9'
+INFO: Running VL simulation: system=b300_sxm, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='b300_sxm', backend='trtllm', version='simulation'
+INFO: Loading database for system='b300_sxm', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=gb200, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='gb200', backend='trtllm', version='simulation'
+INFO: Loading database for system='gb200', backend='sglang', version='0.5.9'
+INFO: Running VL simulation: system=gb300, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='gb300', backend='trtllm', version='simulation'
+INFO: Loading database for system='gb300', backend='sglang', version='0.5.9'
+INFO: Running VL simulation: system=h100_sxm, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='h100_sxm', backend='trtllm', version='simulation'
+INFO: Loading database for system='h100_sxm', backend='sglang', version='0.5.9'
+INFO: Running VL simulation: system=h800_sxm, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='h800_sxm', backend='trtllm', version='simulation'
+INFO: Loading database for system='h800_sxm', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=ascend_950pr, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='ascend_950pr', backend='trtllm', version='simulation'
+INFO: Loading database for system='ascend_950pr', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=a100_sxm, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='a100_sxm', backend='trtllm', version='simulation'
+INFO: Loading database for system='a100_sxm', backend='sglang', version='0.5.9'
+INFO: Running VL simulation: system=h200_sxm, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='h200_sxm', backend='trtllm', version='simulation'
+INFO: Loading database for system='h200_sxm', backend='sglang', version='0.5.9'
+INFO: Running VL simulation: system=l20, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='l20', backend='trtllm', version='simulation'
+INFO: Loading database for system='l20', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=mi308x, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='mi308x', backend='trtllm', version='simulation'
+INFO: Loading database for system='mi308x', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=mi355x, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='mi355x', backend='trtllm', version='simulation'
+INFO: Loading database for system='mi355x', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=rtx4090, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='rtx4090', backend='trtllm', version='simulation'
+INFO: Loading database for system='rtx4090', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=rtx4090_48gb, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='rtx4090_48gb', backend='trtllm', version='simulation'
+INFO: Loading database for system='rtx4090_48gb', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=rtx5090, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='rtx5090', backend='trtllm', version='simulation'
+INFO: Loading database for system='rtx5090', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=rtx_pro_5000, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='rtx_pro_5000', backend='trtllm', version='simulation'
+INFO: Loading database for system='rtx_pro_5000', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=rtx_pro_6000, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='rtx_pro_6000', backend='trtllm', version='simulation'
+INFO: Loading database for system='rtx_pro_6000', backend='sglang', version='simulation'
+INFO: Running VL simulation: system=ppu_zw610, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='ppu_zw610', backend='trtllm', version='simulation'
+INFO: Loading database for system='ppu_zw610', backend='sglang', version='simulation'
+WARNING: ppu_zw610 ISL=1024: 不支持 FP8
+INFO: Running VL simulation: system=ppu_zw810, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='ppu_zw810', backend='trtllm', version='simulation'
+INFO: Loading database for system='ppu_zw810', backend='sglang', version='simulation'
+WARNING: ppu_zw810 ISL=1024: 不支持 FP8
+INFO: Running VL simulation: system=ppu_zw810e, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='ppu_zw810e', backend='trtllm', version='simulation'
+INFO: Loading database for system='ppu_zw810e', backend='sglang', version='simulation'
+WARNING: ppu_zw810e ISL=1024: 不支持 FP8
+INFO: Running VL simulation: system=vera_rubin, model=Qwen/Qwen2.5-VL-7B-Instruct, img=1024×1024×1, ISL=1024 OSL=256 BS=1, TP=1 DP=1 EP=1
+INFO: Loading database for system='vera_rubin', backend='trtllm', version='simulation'
+INFO: Loading database for system='vera_rubin', backend='sglang', version='simulation'
+Wrote results/vl-Qwen2.5-VL-7B-Instruct.md  (73453 bytes)
+[14/15] ✅ vl-Qwen2.5-VL-7B-Instruct.md  用时 20s
+
+[15/15] ▶ wan-Wan2.2-I2V-A14B.md  @  12:20:58
+  CMD: python3 -m tools.wan_breakdown.analyze --system h20 h20_96gb b200_sxm b300_sxm gb200 gb300 h100_sxm h800_sxm ascend_950pr a100_sxm h200_sxm l20 mi308x mi355x rtx4090 rtx4090_48gb rtx5090 rtx_pro_5000 rtx_pro_6000 ppu_zw610 ppu_zw810 ppu_zw810e vera_rubin --model Wan-AI/Wan2.2-I2V-A14B --frames 81 --height 720 --width 1280 --num-gpus 1 --sample-steps 40 --cfg-factor 2 --report results/wan-Wan2.2-I2V-A14B.md
+INFO: Running WAN simulation: system=h20, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Quant inference result: quant_algo=None, kv_cache_quant_algo=None, quant_dynamic=None
+INFO: Wan DiT config: architecture=WanTransformer3DModel layers=40 num_heads=40 head_dim=128 ffn_dim=13824 num_experts=2 step_split=(32, 8)
+INFO: Loaded model config for Wan-AI/Wan2.2-I2V-A14B: architecture=WanTransformer3DModel, layers=40, n=40, n_kv=40, d=128, hidden_size=5120, inter_size=13824, vocab=0, context=0, topk=0, num_experts=0, moe_inter_size=0, extra_params=WanDitConfig(patch_size=(1, 2, 2), num_attention_heads=40, attention_head_dim=128, num_layers=40, ffn_dim=13824, in_channels=36, out_channels=16, text_dim=4096, freq_dim=256, rope_max_seq_len=1024, qk_norm='rms_norm_across_heads', cross_attn_norm=True, image_dim=1280, added_kv_proj_dim=5120, pos_embed_seq_len=None, num_experts=2, step_split_high_low=(32, 8), sample_steps=40, vae_stride=(4, 8, 8), train_frame_num=81), vision=None
+INFO: Loading database for system='h20', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=h20_96gb, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='h20_96gb', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=b200_sxm, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='b200_sxm', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=b300_sxm, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='b300_sxm', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=gb200, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='gb200', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=gb300, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='gb300', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=h100_sxm, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='h100_sxm', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=h800_sxm, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='h800_sxm', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=ascend_950pr, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='ascend_950pr', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=a100_sxm, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='a100_sxm', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=h200_sxm, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='h200_sxm', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=l20, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='l20', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=mi308x, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='mi308x', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=mi355x, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='mi355x', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=rtx4090, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='rtx4090', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=rtx4090_48gb, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='rtx4090_48gb', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=rtx5090, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='rtx5090', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=rtx_pro_5000, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='rtx_pro_5000', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=rtx_pro_6000, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='rtx_pro_6000', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=ppu_zw610, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='ppu_zw610', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=ppu_zw810, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='ppu_zw810', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=ppu_zw810e, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='ppu_zw810e', backend='trtllm', version='simulation'
+INFO: Running WAN simulation: system=vera_rubin, model=Wan-AI/Wan2.2-I2V-A14B, 81f×720×1280, steps=40, cfg=2, gpus=1 (SP=1 FSDP=1 TP=1 PP=1)
+INFO: Loading database for system='vera_rubin', backend='trtllm', version='simulation'
+Wrote results/wan-Wan2.2-I2V-A14B.md  (57399 bytes)
+[15/15] ✅ wan-Wan2.2-I2V-A14B.md  用时 7s
+
+=========================================================
+全部完成: 2026年 4月29日 星期三 12时21分05秒 CST
+✅ 成功: 9 / 15
+❌ 失败: 6 / 15
+失败报告:
+  - llm-prefill-DeepSeek-V3.md
+  - llm-prefill-GLM5.md
+  - llm-prefill-MiniMax-M2.5.md
+  - llm-prefill-Qwen3-235B-A22B-FP8.md
+  - llm-prefill-Qwen3-32B.md
+  - llm-prefill-Qwen3.5-397B-A17B.md

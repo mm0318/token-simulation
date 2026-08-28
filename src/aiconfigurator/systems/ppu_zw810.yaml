@@ -1,0 +1,34 @@
+# PPU-ZW810 (国产 GPU, 96 GB, 8卡/节点)
+# FP16 TC: 501.3 TF, INT8: 1002.7 TOPS, 无 FP8/FP4
+# 显存: 96 GB, 2765 GB/s
+# 互联: 450 GB/s bidi
+# 无实测 kernel 数据；HYBRID 模式自动 fallback 到 empirical (SOL/0.4)
+
+data_dir: data/ppu_zw810
+gpu:
+  mem_bw: 2765000000000 # 2765 GB/s
+  mem_bw_empirical_scaling_factor: 0.8
+  mem_empirical_constant_latency: 0.000003 # 3us
+  mem_capacity: 103079215104 # 96 GiB
+  float16_tc_flops: 501300000000000 # 501.3 TFLOPS BF16/FP16
+  int8_tc_flops: 1002700000000000 # 1002.7 TOPS INT8
+  fp8_tc_flops: 0 # 不支持 FP8
+  power: 400  # Watt TDP
+  sm_version: 0  # 非 NVIDIA 架构
+
+node:
+  num_gpus_per_node: 8
+  inter_node_bw: 50000000000  # Byte/s per GPU, single direction (EST)
+  intra_node_bw: 225000000000  # Byte/s per GPU, single direction, 450 GB/s bidi / 2
+  interconnect_topology: fullmesh  # 专用互联 (EST)
+  pcie_bw: 64000000000  # Byte/s, single direction, PCIe Gen5 (EST)
+  p2p_latency: 0.00001  # 10us (EST)
+
+misc:
+  nccl_mem:
+    1: 0
+    2: 358612992 # 342MB
+    4: 411041792 # 392MB
+    8: 411041792 # 392MB
+  other_mem: 3758096384 # 3.5GB
+  nccl_version: '2.27.3'
